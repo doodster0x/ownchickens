@@ -1798,7 +1798,7 @@ h1, h2, h3, .zip-results-title { font-family: "Iowan Old Style", "Palatino Linot
   .state-cities { grid-template-columns: 1fr; padding: 10px; gap: 10px; }
 }
 
-/* Year One Starter sales page and quiet tool-page promos */
+/* Course page and quiet tool-page promos */
 .course-hero h1 {
   font-size: clamp(2.15rem, 4.6vw, 3.7rem);
   line-height: 1.08;

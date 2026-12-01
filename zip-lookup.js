@@ -348,6 +348,13 @@
   const linkItem = (l) =>
     `<li><a href="${esc(l.href)}"${l.internal ? "" : ' target="_blank" rel="noopener"'}><strong>${esc(l.label)}</strong>${l.detail ? `<span>${esc(l.detail)}</span>` : ""}</a></li>`;
 
+  // Display only. data/local-laws.json keeps sourceLastChecked as YYYY-MM-DD.
+  function displayDate(iso) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!match) return String(iso || "");
+    return `${match[2]}-${match[3]}-${match[1]}`;
+  }
+
   function recordHtml(rec) {
     const list = (items) => `<ul>${(items || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
     const links = [];
@@ -355,7 +362,7 @@
     (rec.links || []).forEach((l) => links.push(l));
     return `
       <article class="zip-card zip-verified">
-        <p class="zip-badge">Verified from official sources &middot; last checked ${esc(rec.sourceLastChecked)}</p>
+        <p class="zip-badge">Verified from official sources &middot; last checked ${esc(displayDate(rec.sourceLastChecked))}</p>
         <h3>${esc(rec.city)}, ${esc(rec.state)}</h3>
         <p class="zip-summary">${esc(rec.summary)}</p>
         <dl class="law-facts">
