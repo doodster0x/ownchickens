@@ -11,6 +11,9 @@
  *    most restrictive match: a ban if any city bans chickens, otherwise the
  *    lowest numeric flock cap. The card still says which city that is.
  *    No ideas when the ZIP is not in the verified database.
+ *    When that primary city allows chickens (a hens-only rule still counts),
+ *    a short Year One Starter link follows the starter card. Bans and
+ *    unverified ZIPs do not get it.
  */
 (function () {
   // Direct product URL. Do not add an Associates tag or data-amazon-search;
@@ -469,6 +472,22 @@
     return null;
   }
 
+  // Same ban test as flockCap: "not allowed" or "0 chickens" is a ban.
+  // Hens-only, a numeric cap, and "no single bird count" all still allow a flock.
+  function chickensAllowed(rec) {
+    return flockCap(rec && rec.chickenLimit) !== 0;
+  }
+
+  function coursePromoHtml() {
+    return `
+      <aside class="course-promo" aria-labelledby="course-promo-zip">
+        <p class="eyebrow">Year One Starter</p>
+        <h2 id="course-promo-zip">Allowed here. Planning your first year?</h2>
+        <p>This lookup stays free, and Module 1 of <cite>First 90 Days With Backyard Chickens</cite> is a guided pass through your ZIP result, permits, and a neighbor script, then budget, breeds, and coop basics.</p>
+        <a class="button secondary-dark" href="course.html">See the Year One Starter</a>
+      </aside>`;
+  }
+
   function climateSentence(band) {
     if (band === "hot") return "These beginner breeds handle hot summers well.";
     if (band === "cold") return "These beginner breeds handle cold winters well.";
@@ -665,7 +684,7 @@
       </article>`;
   }
 
-  function render(zip, places, county, recs) {
+  function resultsHtml(zip, places, county, recs) {
     const p = places[0];
     const place = `${p.city}${county ? `, ${county}` : ""}, ${p.state}`;
     let html = `<h2 class="zip-results-title" id="zipResultsTitle">Chicken rules for ${esc(zip)} <span>${esc(place)}</span></h2>`;
@@ -673,7 +692,10 @@
       const primary = restrictiveRecord(recs, p);
       recs.forEach((rec) => {
         html += recordHtml(rec);
-        if (rec === primary) html += starterHtml(rec, placeFor(places, rec), recs.length);
+        if (rec === primary) {
+          html += starterHtml(rec, placeFor(places, rec), recs.length);
+          if (chickensAllowed(rec)) html += coursePromoHtml();
+        }
       });
       html += `<p class="zip-note">ZIP codes can cross city limits. Confirm your address is inside the city before relying on this.</p>`;
     } else {
@@ -688,7 +710,11 @@
     html += `<section class="zip-next" aria-label="Next steps"><h3>Next steps for new chicken keepers</h3><ul>
       <li><a href="guides.html">Beginner guides</a></li><li><a href="breeds.html">Pick a breed</a></li>
       <li><a href="cost-calculator.html">Estimate costs</a></li><li><a href="checklist.html">Starter checklist</a></li></ul></section>`;
-    results.innerHTML = html;
+    return html;
+  }
+
+  function render(zip, places, county, recs) {
+    results.innerHTML = resultsHtml(zip, places, county, recs);
   }
 
   function setUrl(zip) {
@@ -755,6 +781,8 @@
       fitLine,
       coopHtml,
       starterHtml,
+      chickensAllowed,
+      resultsHtml,
       primaryRecord,
       restrictiveRecord,
       introText,
