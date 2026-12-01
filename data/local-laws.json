@@ -727,9 +727,9 @@
     "summary": "City of Wauwatosa allows up to 4 hens per residential parcel with an annual permit, site plan, and written consent from all adjoining and diagonally abutting property owners. Roosters and slaughter are prohibited.",
     "chickenLimit": "Up to 4 chickens (hens)",
     "roosterRule": "Roosters prohibited",
-    "permitRequired": "Annual chicken-keeping permit required ($50 initial fee, $20 annual renewal per city page)",
+    "permitRequired": "Annual chicken permit required before bringing chickens onto the property (Sec. 9.04.060). The fee is set in the city's consolidated fee schedule; the city page no longer lists a dollar amount and points to the Self Service Portal fee estimator. Applications are filed through the city's online self-service portal.",
     "prerequisites": [
-      "Obtain a city permit from the Development Department before acquiring any live chickens (one permit per residential parcel).",
+      "Obtain a city chicken permit before acquiring any live chickens (one permit per residential parcel). Apply through the city's online self-service portal.",
       "Obtain written consent from the property owner (if renting) and from the owners of all adjoining or diagonally abutting properties, including across an alley.",
       "Submit a site plan showing coop and enclosure dimensions and distances to lot lines and neighboring dwellings.",
       "Register the premises with the Wisconsin DATCP Livestock Premises Registration program."
@@ -745,17 +745,17 @@
     "links": [
       {
         "label": "City of Wauwatosa chicken keeping permits page",
-        "detail": "Official city permit requirements, fees, and application instructions.",
+        "detail": "Official city page: up to four hens with an annual permit, no roosters, online application through the self-service portal, and fees shown by the portal fee estimator.",
         "href": "https://wauwatosa.gov/license-permit/chicken-keeping-permits/"
       },
       {
-        "label": "Wauwatosa Municipal Code Sec. 9.04.050–9.04.060 (Municode)",
-        "detail": "Official ordinance text for domestic keeping of chickens in Wauwatosa.",
-        "href": "https://library.municode.com/wi/wauwatosa/codes/code_of_ordinances?nodeId=TIT9AN_CH9.04DOAN_9.04.050DOKECHCI"
+        "label": "Wauwatosa Municipal Code Sec. 9.04.060 (municipalcodeonline.com)",
+        "detail": "Official ordinance text linked from the city permit page: permit, neighbor consent and site plan, 4-chicken limit, no roosters, 25-foot setback, no front-yard coops.",
+        "href": "https://wauwatosa.municipalcodeonline.com/book?type=ordinances#name=9.04.060_Permit,_Application,_Enforcement,_Penalty"
       }
     ],
-    "sourceLastChecked": "2026-11-01",
-    "verified": "2026-11-01",
+    "sourceLastChecked": "2026-12-01",
+    "verified": "2026-12-01",
     "page": "laws/wauwatosa-wi.html"
   },
   {
@@ -2580,10 +2580,10 @@
       "verona",
       "city of verona"
     ],
-    "summary": "City of Verona allows hens with an annual chicken-keeping license. The 2026 license application lists a maximum of 4 hens and a $20 household fee, while current zoning (Article E, Sec. 13-1-132) allows up to 4 hens on lots under 1 acre and up to 8 hens on lots of 1 acre or more. Roosters and on-site slaughter are prohibited.",
-    "chickenLimit": "Zoning Sec. 13-1-132 allows up to 4 female chickens on lots under 1 acre and up to 8 on lots of 1 acre or more; the City's 2026 Chicken License Application still lists a maximum of 4 hens",
+    "summary": "City of Verona allows hens with an annual chicken-keeping license. The 2027 license application lists a maximum of 4 hens and a $20 household fee, while current zoning (Article E, Sec. 13-1-132) allows up to 4 hens on lots under 1 acre and up to 8 hens on lots of 1 acre or more. Roosters and on-site slaughter are prohibited.",
+    "chickenLimit": "Zoning Sec. 13-1-132 allows up to 4 female chickens on lots under 1 acre and up to 8 on lots of 1 acre or more; the City's 2027 Chicken License Application still lists a maximum of 4 hens",
     "roosterRule": "Roosters prohibited (Sec. 13-1-132(d)(3))",
-    "permitRequired": "Annual chicken-keeping license required (Sec. 7-1-22). The 2026 application lists a $20 fee per household (up to 4 chickens) and a $5 late fee for licenses issued after March 31, 2026, unless the chickens are obtained after that date.",
+    "permitRequired": "Annual chicken-keeping license required (Sec. 7-1-22). The 2027 application lists a $20 fee per household (up to 4 chickens) and a $5 late fee for licenses issued after March 31, 2027, unless the chickens are obtained after that date.",
     "prerequisites": [
       "Obtain the annual license prior to January 1, or within 30 days of acquiring chickens. The license year is January 1 to December 31 (Sec. 7-1-22).",
       "Provide proof of Wisconsin DATCP Livestock Premises Registration before applying.",
@@ -2598,14 +2598,14 @@
       "A building permit is required for permanent fencing of the run. Source: https://www.veronawi.gov/DocumentCenter/View/3944/Article-E---Specific-Use-Standards",
       "The sale of chickens, meat, eggs, or other chicken by-products is prohibited. Slaughtering of chickens is prohibited. Source: https://www.veronawi.gov/DocumentCenter/View/3944/Article-E---Specific-Use-Standards",
       "A chicken coop and run do not count toward the maximum number of accessory structures on a lot. Source: https://www.veronawi.gov/DocumentCenter/View/3944/Article-E---Specific-Use-Standards",
-      "The license may be revoked for failure to comply; chickens must be removed within 30 days after revocation. Sources: https://www.veronawi.gov/DocumentCenter/View/2251/2026-Chicken-License-Application and https://library.municode.com/wi/verona/codes/code_of_ordinances?nodeId=TIT7LIRE_CH1LIDOCHREAN",
-      "Official city documents disagree on the hen cap. Zoning Sec. 13-1-132 allows up to 4 female chickens on lots under 1 acre and up to 8 on lots of 1 acre or more, but the 2026 Chicken License Application still lists a maximum of 4 hens and a $20 household fee for up to 4 chickens. Confirm with the City Clerk which limit applies before getting birds. Sources: https://www.veronawi.gov/DocumentCenter/View/3944/Article-E---Specific-Use-Standards and https://www.veronawi.gov/DocumentCenter/View/2251/2026-Chicken-License-Application"
+      "The license may be revoked for failure to comply; chickens must be removed within 30 days after revocation. Sources: https://www.veronawi.gov/DocumentCenter/View/2251/2027-Chicken-License-Application and https://library.municode.com/wi/verona/codes/code_of_ordinances?nodeId=TIT7LIRE_CH1LIDOCHREAN",
+      "Official city documents disagree on the hen cap. Zoning Sec. 13-1-132 allows up to 4 female chickens on lots under 1 acre and up to 8 on lots of 1 acre or more, but the 2027 Chicken License Application still lists a maximum of 4 hens and a $20 household fee for up to 4 chickens. Confirm with the City Clerk which limit applies before getting birds. Sources: https://www.veronawi.gov/DocumentCenter/View/3944/Article-E---Specific-Use-Standards and https://www.veronawi.gov/DocumentCenter/View/2251/2027-Chicken-License-Application"
     ],
     "links": [
       {
-        "label": "2026 City of Verona Chicken License Application (PDF)",
-        "detail": "Official 2026 application stating a maximum of 4 hens, a $20 household license fee, a $5 late fee after March 31, and excerpts of Sec. 7-1-22.",
-        "href": "https://www.veronawi.gov/DocumentCenter/View/2251/2026-Chicken-License-Application"
+        "label": "2027 City of Verona Chicken License Application (PDF)",
+        "detail": "Official 2027 application stating a maximum of 4 hens, a $20 household license fee, a $5 late fee after March 31, 2027, and excerpts of Sec. 7-1-22.",
+        "href": "https://www.veronawi.gov/DocumentCenter/View/2251/2027-Chicken-License-Application"
       },
       {
         "label": "City of Verona Zoning Ordinance, Article E: Specific Use Standards (PDF)",
@@ -2623,9 +2623,9 @@
         "href": "https://datcp.wi.gov/Pages/Programs_Services/PremisesRegistration.aspx"
       }
     ],
-    "sourceLastChecked": "2026-11-10",
+    "sourceLastChecked": "2026-12-01",
     "page": "laws/verona-wi.html",
-    "verified": "2026-11-10"
+    "verified": "2026-12-01"
   },
   {
     "id": "stoughton-wi",
@@ -3564,9 +3564,9 @@
     "summary": "City of Naperville allows up to 8 fowl per property. Roosters are prohibited. A city permit is required before building or changing a coop. A fowl enclosure must be at least 30 feet from any occupied residence other than the owner's.",
     "chickenLimit": "Up to 8 fowl per property (Sec. 10-4-6)",
     "roosterRule": "Roosters shall be prohibited (Sec. 10-4-6)",
-    "permitRequired": "A city permit is required before constructing, adding to, or modifying a pen, coop, or other enclosure used to house fowl (Sec. 10-4-6). The city animal-services page says those permits are issued through the Transportation, Engineering and Development group.",
+    "permitRequired": "A city permit is required before constructing, adding to, or modifying a pen, coop, or other enclosure used to house fowl (Sec. 10-4-6). The city Animal Control page says to call 630-420-6100 and select option 2 to begin the permit process.",
     "prerequisites": [
-      "Obtain the enclosure permit from Transportation, Engineering and Development before building or changing a coop.",
+      "Obtain the enclosure permit before building or changing a coop. The city Animal Control page says to call 630-420-6100, option 2, to start the permit process.",
       "Check the zoning ordinance for any district limit beyond Sec. 10-4-6. The animal code allows fowl except where that chapter or the zoning ordinance says otherwise.",
       "Check HOA rules and leases. The city permit does not override private restrictions."
     ],
@@ -3584,9 +3584,9 @@
         "href": "https://library.municode.com/il/naperville/codes/code_of_ordinances?nodeId=TIT10PORE_CH4ANCO"
       },
       {
-        "label": "City of Naperville pet licensing and fowl permits",
-        "detail": "Official city page stating that a permit is required before building or changing a fowl enclosure, issued through Transportation, Engineering and Development.",
-        "href": "https://www.naperville.il.us/services/naperville-police-department/programs-and-services/animal-control/animal-services/pet-licensing-and-permits"
+        "label": "City of Naperville Animal Control (fowl and livestock permits)",
+        "detail": "Official city page stating that a permit is required before building, adding onto, or modifying a fowl enclosure, and how to start the permit process.",
+        "href": "https://www.naperville.il.us/437/Animal-Control"
       }
     ],
     "sourceLastChecked": "2026-11-16",
@@ -3629,12 +3629,12 @@
       {
         "label": "City of Eden Prairie Police Department FAQ: keeping chickens",
         "detail": "Official city FAQ stating the 4-chicken limit, no roosters, Police Department registration, and the 10-foot and 50-foot setbacks.",
-        "href": "https://www.edenprairie.org/city-government/departments/police-department/police-department-faq/-selcat-42"
+        "href": "https://www.edenprairiemn.gov/city-government/departments/police-department/police-department-faq/-selcat-42"
       }
     ],
-    "sourceLastChecked": "2026-11-16",
+    "sourceLastChecked": "2026-12-01",
     "page": "laws/eden-prairie-mn.html",
-    "verified": "2026-11-16"
+    "verified": "2026-12-01"
   },
   {
     "id": "coon-rapids-mn",
@@ -5327,5 +5327,223 @@
     "sourceLastChecked": "2026-11-22",
     "page": "laws/escondido-ca.html",
     "verified": "2026-11-22"
+  },
+  {
+    "id": "coralville-ia",
+    "city": "Coralville",
+    "state": "IA",
+    "stateName": "Iowa",
+    "zipCodes": [
+      "52241"
+    ],
+    "zipPrefixes": [
+      "52241"
+    ],
+    "aliases": [
+      "coralville",
+      "city of coralville"
+    ],
+    "summary": "City of Coralville allows up to 6 hens on a residential lot with one single-family dwelling, with an annual Urban Chicken Permit. Roosters are not allowed. Applicants must finish an approved urban-chicken class, pay a $25 permit fee plus $5 per leg band, and pass a property inspection. Coops may not be in a required front or side yard and must be at least 10 feet from an adjoining property line.",
+    "chickenLimit": "Up to 6 hens",
+    "roosterRule": "No roosters (Sec. 55A.03)",
+    "permitRequired": "Annual Urban Chicken Permit required before getting chickens (Sec. 55A.02). The city page lists a $25 permit application fee and $5 per chicken for required ID leg bands. Permits expire December 31 and must be renewed each year.",
+    "prerequisites": [
+      "Complete an approved urban-chicken class and attach the certificate to the application. The city page lists Indian Creek Nature Center and the ISU Extension Backyard Chickens eCourse.",
+      "The lot must be zoned residential and contain only one single-family dwelling occupied by the applicant. Tenants must attach written landlord permission.",
+      "Mail the application, $25 fee, and leg-band fees to the Coralville Police Department. City staff inspect the property before the permit is approved.",
+      "Do not get chickens before the permit is approved. The city says residents who do will be cited."
+    ],
+    "rules": [
+      "No more than 6 chickens on the permitted lot, and no roosters. Breeding and other commercial activity are not allowed (Sec. 55A.03).",
+      "Chickens must stay in an enclosure or fenced area at all times and be secured in a henhouse or chicken tractor from dusk to dawn.",
+      "Henhouses must give at least 4 square feet per chicken, be enclosed on all sides with a roof and doors, and use predator-proof wire with openings under 1 inch. Scrap metal and scrap lumber are not allowed.",
+      "No henhouse or enclosure may be in a required front or side yard, and none may be within 10 feet of an adjoining property line.",
+      "Every chicken must wear a numbered city leg band. Odors may not be noticeable beyond the property line, and no more than 3 cubic feet of manure may be stored, in a covered container."
+    ],
+    "links": [
+      {
+        "label": "City of Coralville Urban Chickens page",
+        "detail": "Official city page: up to 6 chickens, no roosters, required class, $25 permit fee, $5 leg bands, and the application steps.",
+        "href": "https://www.coralville.org/907/Urban-Chickens"
+      },
+      {
+        "label": "Coralville Ordinance 2020-1012, Chapter 55A Urban Chickens (PDF)",
+        "detail": "Official ordinance: permit rules, 6-chicken limit, rooster ban, coop standards, and the 10-foot property-line setback.",
+        "href": "https://www.coralville.org/DocumentCenter/View/9551/Ordinance-2020-1012-Urban-Chicken-Ordinance-Final"
+      },
+      {
+        "label": "Coralville Urban Chicken Permit Application (PDF)",
+        "detail": "Official application listing the hens-only rule, the 6-chicken cap, the December 31 expiration, and the $25 fee.",
+        "href": "https://www.coralville.org/DocumentCenter/View/9554/Coralville-Urban-Chicken-Permit-Application"
+      }
+    ],
+    "sourceLastChecked": "2026-12-01",
+    "page": "laws/coralville-ia.html",
+    "verified": "2026-12-01"
+  },
+  {
+    "id": "marion-ia",
+    "city": "Marion",
+    "state": "IA",
+    "stateName": "Iowa",
+    "zipCodes": [
+      "52302"
+    ],
+    "zipPrefixes": [
+      "52302"
+    ],
+    "aliases": [
+      "marion",
+      "city of marion",
+      "marion ia"
+    ],
+    "summary": "City of Marion allows up to 6 hens per lot with an urban chicken permit in residential and planned residential zoning districts. Roosters are not allowed. Applicants must finish an approved urban-chicken class and notify the residents of all immediately adjacent homes. Coops and pens go in the rear or side yard, at least 10 feet from the property line and 25 feet from any adjacent home, church, school, or business.",
+    "chickenLimit": "Up to 6 hens per tract of land (Sec. 117-27)",
+    "roosterRule": "Only female chickens (hens) are allowed (Sec. 117-27)",
+    "permitRequired": "Urban chicken or duck permit required from the Planning Division (Sec. 117-26), except in the AG Agricultural Holding district. Fees are set by City Council resolution; the code and the city application page do not print the amount.",
+    "prerequisites": [
+      "Complete an approved urban chicken or duck class and include the certificate with the application.",
+      "Notify the residents of all immediately adjacent dwellings that you plan to get a permit.",
+      "The lot must have only one single-family dwelling occupied by the permit holder (or be a nursing, rest, or convalescent home) and be zoned residential or planned residential. Restrictive covenants that ban chickens still apply.",
+      "Submit the application and certificate to Community Development, Planning Division, 1225 6th Avenue."
+    ],
+    "rules": [
+      "No more than 6 chickens per tract of land, no matter how many dwelling units are on it. Only hens, and wings must be clipped to prevent flying (Sec. 117-27).",
+      "Chickens must stay in an enclosure or fenced area at all times and be secured in a henhouse or chicken tractor at night (Sec. 117-30).",
+      "Henhouses must give at least 4 square feet per bird, be enclosed with a roof and lockable doors, and use matching materials. Scrap or sheet-metal construction is not allowed.",
+      "Henhouses, chicken tractors, and pens are allowed only in the rear or side yard (never the front or corner side yard), at least 10 feet from the property line and 25 feet from any adjacent home, church, school, or business.",
+      "No commercial breeding or fertilizer production. Odor may not be noticeable beyond the property line."
+    ],
+    "links": [
+      {
+        "label": "Marion Code Chapter 117, Article II, Urban Chickens and Ducks (eCode360)",
+        "detail": "Official code: permit requirements, 6-hen limit, hens-only rule, zoning districts, and enclosure setbacks.",
+        "href": "https://ecode360.com/40463639"
+      },
+      {
+        "label": "City of Marion permit and project applications",
+        "detail": "Official Planning Division page with the chicken and duck permit steps and application.",
+        "href": "https://www.cityofmarion.org/government/community-development/planning-development/applications-deadlines-and-fees/miscellaneous-applications"
+      }
+    ],
+    "sourceLastChecked": "2026-12-01",
+    "page": "laws/marion-ia.html",
+    "verified": "2026-12-01"
+  },
+  {
+    "id": "menasha-wi",
+    "city": "Menasha",
+    "state": "WI",
+    "stateName": "Wisconsin",
+    "zipCodes": [
+      "54952"
+    ],
+    "zipPrefixes": [
+      "54952"
+    ],
+    "aliases": [
+      "menasha",
+      "city of menasha"
+    ],
+    "summary": "City of Menasha allows up to 6 chickens per parcel in the R-1, R-1A, and R-2 districts with a zoning permit and an annual license. Roosters, slaughter, breeding, and egg sales are prohibited. Coops must be at least 20 feet from any home on an adjacent lot and 3 feet from side and rear lot lines, and not in the front yard.",
+    "chickenLimit": "Up to 6 chickens per parcel (Sec. 7-1-13(D)(3))",
+    "roosterRule": "No person shall keep any rooster (Sec. 7-1-13(D)(3))",
+    "permitRequired": "Initial zoning permit from Community Development plus a Health Officer coop inspection before chickens arrive, then an annual license renewed before January 1 (Sec. 7-1-13(D)(2)). The 2026 renewal form lists a $7 yearly fee. Initial permit and inspection fees are set by Council resolution and are not printed on the application.",
+    "prerequisites": [
+      "Register the location with Wisconsin DATCP Livestock Premises Registration and include proof with the permit application.",
+      "Submit the zoning application with a scaled site plan and a drawing of the coop and run. Renters need written consent from the property owner.",
+      "Pass the initial coop inspection by the Health Officer or designee before any chickens move in. The city factsheet says skipping the permit and inspection means a double fee.",
+      "Renew the license each year before January 1."
+    ],
+    "rules": [
+      "One permit per parcel zoned R-1, R-1A, or R-2.",
+      "Coops must give at least 3 square feet per chicken. The coop and run together may not exceed 64 square feet, and the coop may not be taller than 7 feet.",
+      "No coop may be within 20 feet of a principal residential structure on an adjacent lot. Coops and runs must be at least 3 feet from side and rear lot lines and may not be in the front yard.",
+      "No slaughter in the city, no breeding, and no selling eggs or chicks.",
+      "Report any unusual or sudden death or illness to the City of Menasha Health Department."
+    ],
+    "links": [
+      {
+        "label": "Menasha Code Title 7, Chapter 1, Sec. 7-1-13(D), Keeping of Chickens (PDF)",
+        "detail": "Official city code: permit and annual license, 6-chicken limit, rooster ban, coop size, and setbacks.",
+        "href": "https://www.menashawi.gov/City%20Clerk/City%20Code/7-1.pdf"
+      },
+      {
+        "label": "City of Menasha Keeping of Chickens factsheet (PDF)",
+        "detail": "Official Community Development summary of the permit, inspection, and coop rules.",
+        "href": "https://www.menashawi.gov/Community%20Development/Chickens/Keeping%20of%20Chickens%20Factsheet.pdf"
+      },
+      {
+        "label": "City of Menasha chicken zoning and permit application (PDF)",
+        "detail": "Official application: 6-chicken limit, 64-square-foot and 7-foot coop limits, and the DATCP registration requirement.",
+        "href": "https://www.menashawi.gov/Community%20Development/Chickens/Chicken%20Zoning%20and%20Permit%20Application.pdf"
+      },
+      {
+        "label": "City of Menasha 2026 chicken license renewal (PDF)",
+        "detail": "Official renewal form listing a $7 yearly fee and a December 31, 2026 expiration.",
+        "href": "https://www.menashawi.gov/Community%20Development/Chickens/Chicken%20License%20Renewal-2026.pdf"
+      },
+      {
+        "label": "Wisconsin livestock premises registration",
+        "detail": "State registration step required before the Menasha permit application.",
+        "href": "https://datcp.wi.gov/Pages/Programs_Services/PremisesRegistration.aspx"
+      }
+    ],
+    "sourceLastChecked": "2026-12-01",
+    "page": "laws/menasha-wi.html",
+    "verified": "2026-12-01"
+  },
+  {
+    "id": "kalamazoo-mi",
+    "city": "Kalamazoo",
+    "state": "MI",
+    "stateName": "Michigan",
+    "zipCodes": [
+      "49001",
+      "49006",
+      "49007",
+      "49008"
+    ],
+    "zipPrefixes": [
+      "49001",
+      "49006",
+      "49007",
+      "49008"
+    ],
+    "aliases": [
+      "kalamazoo",
+      "city of kalamazoo",
+      "kalamazoo mi"
+    ],
+    "summary": "City of Kalamazoo allows poultry as an accessory use in all residential districts, with development standards and no separate chicken permit in the code sections opened. Roosters are not allowed. The coop or pen must be in the side or rear yard, 10 feet from all property lines, and 15 feet from an adjacent lot's main building. The zoning section opened sets no number limit, and the old poultry section (Sec. 7-5) was repealed in 2023.",
+    "chickenLimit": "No hen number limit in the zoning standards (Sec. 50-4.5D(8)); the old poultry section, Sec. 7-5, was repealed in 2023",
+    "roosterRule": "Keeping of roosters is not permitted (Sec. 50-4.5D(8)(c))",
+    "permitRequired": "Poultry is a permitted accessory use with development standards (Table 4.5-1) in all residential districts. The opened sections do not create a separate chicken permit or fee. A building permit may still apply to a large coop. Confirm with the city.",
+    "prerequisites": [
+      "Put the coop, hutch, or pen in the side or rear yard, at least 10 feet from all property lines and at least 15 feet from the main building on an adjacent lot.",
+      "Do not keep a rooster.",
+      "Because the code sets no hen count, keep the flock small enough to stay sanitary and odor-free. Nuisance and noise rules still apply."
+    ],
+    "rules": [
+      "Table 4.5-1 lists Poultry/rabbits as permitted with development standards (PD) in all residential (R) districts and several mixed-use districts.",
+      "Sec. 50-4.5D(8): the coop, hutch, or pen must be in the side or rear yard, set back 10 feet from all property lines, and at least 15 feet from an adjacent lot's primary structure. It must be kept sanitary and free of odors. Roosters are not permitted.",
+      "Former Sec. 7-5, Keeping of rabbits and poultry, was repealed October 16, 2023 by Ord. No. 2075. Sec. 7-6 still bars poultry from running at large.",
+      "Accessory structures are not allowed in the front yard (Sec. 50-4.5C)."
+    ],
+    "links": [
+      {
+        "label": "Kalamazoo Zoning Code Article 4: Uses (eCode360)",
+        "detail": "Official Table 4.5-1 and Sec. 50-4.5D(8), poultry and rabbits: locations, setbacks, sanitation, and the rooster ban.",
+        "href": "https://ecode360.com/34020876"
+      },
+      {
+        "label": "Kalamazoo Code Chapter 7: Animals and Fowl (eCode360)",
+        "detail": "Official chapter showing that Sec. 7-5, Keeping of rabbits and poultry, was repealed in 2023, and the running-at-large rule in Sec. 7-6.",
+        "href": "https://ecode360.com/9693322"
+      }
+    ],
+    "sourceLastChecked": "2026-12-01",
+    "page": "laws/kalamazoo-mi.html",
+    "verified": "2026-12-01"
   }
 ]
