@@ -1,7 +1,8 @@
 """Rewrite the shared header, footer, and All Guides sidebar from tools/layout.py.
 
 Run after adding a page or changing navigation:  python3 tools/sync_layout.py
-It also makes sure site-config.js loads before script.js, and that every page
+It also makes sure site-config.js loads before script.js, that every page
+has the referrer and Content-Security-Policy meta tags, and that every page
 has the GoatCounter tag. 404.html is special: GitHub Pages serves that file
 at the missing URL, so its tag counts the hit as /404 with the requested
 path in the title. Re-running this script keeps that config in place.
@@ -55,6 +56,15 @@ GOATCOUNTER_CONFIG_RE = re.compile(
     r"[ \t]*<script>\s*window\.goatcounter\s*=[\s\S]*?</script>[ \t]*\n?"
 )
 SKIP_DIRS = {".git", "tools", "assets", "data", "node_modules"}
+VIEWPORT_META = '<meta name="viewport" content="width=device-width, initial-scale=1" />'
+REFERRER_META_RE = re.compile(
+    r"^[ \t]*<meta\b[^>]*\bname=[\"']referrer[\"'][^>]*>[ \t]*\r?\n",
+    re.M | re.I,
+)
+CSP_META_RE = re.compile(
+    r"^[ \t]*<meta\b[^>]*\bhttp-equiv=[\"']Content-Security-Policy[\"'][^>]*>[ \t]*\r?\n",
+    re.M | re.I,
+)
 
 
 def html_files():
@@ -83,6 +93,21 @@ def replace_all_guides_nav(text: str, rel: str, prefix: str) -> str:
         return f"{indent}{layout.guide_nav(key, prefix, label)}"
 
     return layout.GUIDE_NAV_BLOCK.sub(repl, text)
+
+
+def ensure_security_meta(text: str) -> str:
+    """Put the referrer and CSP meta tags immediately after the viewport tag.
+
+    Re-running replaces an older policy so the tags stay equal to layout.py.
+    Pages with an executable inline script (404.html) get script-src
+    'unsafe-inline'. JSON-LD blocks do not count.
+    """
+    text = REFERRER_META_RE.sub("", text)
+    text = CSP_META_RE.sub("", text)
+    if VIEWPORT_META not in text:
+        return text
+    block = layout.security_meta_block(allow_inline_script=layout.has_inline_script(text))
+    return text.replace(VIEWPORT_META, VIEWPORT_META + "\n" + block, 1)
 
 
 def ensure_goatcounter(text: str, rel: str) -> str:
@@ -119,6 +144,7 @@ def sync(rel: str) -> bool:
     text = FOOTER_RE.sub(lambda _m: layout.footer(key, prefix), text, count=1)
     text = replace_all_guides_nav(text, rel, prefix)
     text = ensure_goatcounter(text, rel)
+    text = ensure_security_meta(text)
     config_tag = f'<script src="{prefix}site-config.js"></script>'
     script_tag = f'<script src="{prefix}script.js"></script>'
     if script_tag not in text:

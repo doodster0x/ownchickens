@@ -1,0 +1,15 @@
+# Pages builds this site with Jekyll 3.10 (there is no .nojekyll file).
+# Setting exclude replaces Jekyll's default list, so those entries are repeated.
+# CNAME stays excluded, which is what Pages already adds on top of that list.
+# The custom domain is taken from CNAME in the repository, not from the built files.
+exclude:
+  - tools
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - CNAME
