@@ -44,6 +44,15 @@ def correction_url(rec: dict) -> str:
 _URL = re.compile(r"https?://[^\s<>\"']+")
 
 
+def display_date(iso: str) -> str:
+    """MM-DD-YYYY for visitors. Stored dates and schema dates stay YYYY-MM-DD."""
+    match = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", iso or "")
+    if not match:
+        return iso
+    year, month, day = match.groups()
+    return f"{month}-{day}-{year}"
+
+
 def card_fact(text: str) -> str:
     """One sentence for a city card. The card adds the period.
 
@@ -78,7 +87,12 @@ def city_page(rec: dict, all_recs: list[dict]) -> str:
     path = rec["page"]
     place = f"{rec['city']}, {rec['state']}"
     title = f"{place} Backyard Chicken Laws: Limits, Roosters, Permits | Own Chickens"
-    desc = f"{rec['summary']} Official sources linked; last checked {rec['sourceLastChecked']}."
+    checked = rec["sourceLastChecked"]
+    checked_shown = display_date(checked)
+    # Meta descriptions are visitor-facing prose, so the date is MM-DD-YYYY.
+    # The Article JSON-LD description and dateModified stay ISO.
+    desc = f"{rec['summary']} Official sources linked; last checked {checked_shown}."
+    desc_jsonld = f"{rec['summary']} Official sources linked; last checked {checked}."
     lis = lambda items: "".join(f"\n                <li>{render_item(i)}</li>" for i in items)
     links = "".join(
         f'\n                <li><a href="{esc(l["href"])}" target="_blank" rel="noopener">{esc(l["label"])}</a><br /><small>{esc(l["detail"])}</small></li>'
@@ -94,7 +108,7 @@ def city_page(rec: dict, all_recs: list[dict]) -> str:
           <p class="eyebrow">Local laws &middot; {esc(rec.get('stateName', rec['state']))}</p>
           <h1>{esc(rec['city'])} chicken laws</h1>
           <p>{esc(rec['summary'])}</p>
-          <p class="page-meta">Last checked {esc(rec['sourceLastChecked'])} against official city sources. Rules change, so confirm with the city before buying birds.</p>
+          <p class="page-meta">Last checked {esc(checked_shown)} against official city sources. Rules change, so confirm with the city before buying birds.</p>
         </div>
       </section>
 
@@ -114,7 +128,7 @@ def city_page(rec: dict, all_recs: list[dict]) -> str:
               <div><dt>Chicken limit</dt><dd>{esc(rec['chickenLimit'])}</dd></div>
               <div><dt>Roosters</dt><dd>{esc(rec['roosterRule'])}</dd></div>
               <div><dt>Permit or license</dt><dd>{esc(rec['permitRequired'])}</dd></div>
-              <div><dt>Last checked</dt><dd>{esc(rec['sourceLastChecked'])}</dd></div>
+              <div><dt>Last checked</dt><dd>{esc(checked_shown)}</dd></div>
             </dl>
             <p class="callout">This applies inside {esc(rec['city'])} city limits. ZIP codes and mailing addresses can cross city lines, and nearby towns, villages, and counties have their own rules. HOA rules and leases can be stricter.</p>
           </article>
@@ -153,6 +167,7 @@ def city_page(rec: dict, all_recs: list[dict]) -> str:
               <li>Print the <a href="../checklist.html">First-Year Starter Checklist</a>.</li>
             </ul>
           </article>
+
         </div>
       </section>
 
@@ -162,8 +177,8 @@ def city_page(rec: dict, all_recs: list[dict]) -> str:
         </div>
       </section>"""
     url = f"{SITE}/{path}"
-    article = layout.article_jsonld(f"{place} backyard chicken laws", desc, url)
-    article["dateModified"] = rec["sourceLastChecked"]
+    article = layout.article_jsonld(f"{place} backyard chicken laws", desc_jsonld, url)
+    article["dateModified"] = checked
     article["about"] = {"@type": "City", "name": rec["city"], "containedInPlace": {"@type": "State", "name": rec.get("stateName", rec["state"])}}
     return layout.page(
         path=path,
@@ -216,7 +231,7 @@ def refresh_laws_cards(records) -> None:
         cities = sorted(groups[st], key=lambda r: r["city"].lower())
         n = len(cities)
         items = "".join(
-            f'\n              <li data-city="{esc(r["city"].lower())}"><a class="link-card" href="{r["page"]}"><span>{r["state"]} &middot; checked {r["sourceLastChecked"]}</span>'
+            f'\n              <li data-city="{esc(r["city"].lower())}"><a class="link-card" href="{r["page"]}"><span>{r["state"]} &middot; checked {display_date(r["sourceLastChecked"])}</span>'
             f'<strong>{esc(r["city"])}</strong><small>{card_fact(r["chickenLimit"])}. {card_fact(r["roosterRule"])}. '
             f'{card_fact(r["permitRequired"].split(";")[0].split("(")[0])}.</small></a></li>'
             for r in cities
