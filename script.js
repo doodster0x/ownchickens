@@ -363,10 +363,117 @@ function setupAnalytics() {
   document.head.append(script);
 }
 
-/* ---------- Print buttons ---------- */
+/* ---------- GoatCounter events ----------
+ * Page visits are counted by the GoatCounter tag in each page's head.
+ * These extra events use the same call as the ZIP lookup in zip-lookup.js:
+ * a fixed path and title, with event: true. Nothing is saved in the browser,
+ * and nothing the visitor typed is included (no ZIP code, city, flock size, or email).
+ * GoatCounter also sends the current page's query string as q. These events
+ * clear q so a ?zip= in the URL is not stored with them.
+ * If count.js is still loading, wait for it once. If it never loads, skip.
+ */
+
+function countGoatcounterEvent(path, title) {
+  const payload = { path: path, title: title, event: true };
+  let sent = false;
+  const send = () => {
+    if (sent) return true;
+    if (!(window.goatcounter && window.goatcounter.count)) return false;
+    sent = true;
+    const counter = window.goatcounter;
+    const original = counter.get_data;
+    if (typeof original === "function") {
+      counter.get_data = function (vars) {
+        const data = original.call(counter, vars);
+        if (data && vars && vars.event) data.q = "";
+        return data;
+      };
+    }
+    try {
+      counter.count(payload);
+    } finally {
+      if (typeof original === "function") counter.get_data = original;
+    }
+    return true;
+  };
+  if (send()) return;
+  const script = document.querySelector("script[data-goatcounter]");
+  if (script && typeof script.addEventListener === "function") {
+    script.addEventListener("load", send, { once: true });
+  }
+  window.setTimeout(send, 0);
+}
+
+function isCourseHref(href, pageOrigin) {
+  if (!href) return false;
+  const trimmed = String(href).trim();
+  if (!trimmed || /^(#|mailto:|tel:|javascript:)/i.test(trimmed)) return false;
+  if (trimmed.startsWith("//")) return false;
+  let path = trimmed;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) {
+    let url;
+    try {
+      url = new URL(trimmed);
+    } catch (err) {
+      return false;
+    }
+    if (!pageOrigin || url.origin !== pageOrigin) return false;
+    path = url.pathname;
+  }
+  const file = path.split("#")[0].split("?")[0].split("/").pop().toLowerCase();
+  return file === "course.html";
+}
+
+function courseClickEvent(href, pagePath, inZipResults, pageOrigin) {
+  if (!isCourseHref(href, pageOrigin)) return null;
+  let page = "other";
+  if (inZipResults) page = "zip";
+  else if (/(^|\/)checklist\.html$/i.test(pagePath || "")) page = "checklist";
+  else if (/(^|\/)cost-calculator\.html$/i.test(pagePath || "")) page = "calculator";
+  const path = `course-click-${page}`;
+  const titles = {
+    "course-click-zip": "Course link from ZIP results",
+    "course-click-checklist": "Course link from checklist",
+    "course-click-calculator": "Course link from cost calculator",
+    "course-click-other": "Course link",
+  };
+  return { path: path, title: titles[path] };
+}
+
+function checklistDownloadEvent(pagePath) {
+  if (!/(^|\/)checklist\.html$/i.test(pagePath || "")) return null;
+  return { path: "checklist-download", title: "Checklist download" };
+}
+
+function onCourseLinkClick(event) {
+  const target = event.target;
+  if (!target || typeof target.closest !== "function") return;
+  const link = target.closest("a");
+  if (!link) return;
+  const info = courseClickEvent(
+    link.getAttribute("href"),
+    window.location.pathname || "",
+    Boolean(link.closest("#zipResults")),
+    window.location.origin || "",
+  );
+  if (!info) return;
+  countGoatcounterEvent(info.path, info.title);
+}
+
+document.addEventListener("click", onCourseLinkClick);
+
+/* ---------- Print buttons ----------
+ * checklist.html's only save control is [data-print] ("Print this checklist").
+ * The browser print dialog is how visitors save a PDF. Count that click only
+ * on the checklist page.
+ */
 
 document.querySelectorAll("[data-print]").forEach((button) => {
-  button.addEventListener("click", () => window.print());
+  button.addEventListener("click", () => {
+    const download = checklistDownloadEvent(window.location.pathname || "");
+    if (download) countGoatcounterEvent(download.path, download.title);
+    window.print();
+  });
 });
 
 /* "Report a correction" opens the Google Form, prefilled with data-correction
@@ -444,3 +551,12 @@ setupAnalytics();
     if (status) status.textContent = q ? total + (total === 1 ? " city" : " cities") + " in " + states + (states === 1 ? " state" : " states") : defaultStatus;
   });
 })();
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    countGoatcounterEvent: countGoatcounterEvent,
+    isCourseHref: isCourseHref,
+    courseClickEvent: courseClickEvent,
+    checklistDownloadEvent: checklistDownloadEvent,
+  };
+}

@@ -15,6 +15,10 @@
   ];
   const defaults = JSON.parse(JSON.stringify(data.items));
   let items = JSON.parse(JSON.stringify(data.items));
+  // One event per page view, the first time a result is written (including the
+  // default estimate). Later edits are not counted again. The event is only
+  // the fixed path and title: flock size, prices, and other inputs stay here.
+  let countedCalculatorFinish = false;
 
   const money = (n) => `$${(Math.round(n / 10) * 10).toLocaleString("en-US")}`;
   const moneyWhole = (n) => `$${Math.round(n).toLocaleString("en-US")}`;
@@ -91,6 +95,19 @@
     const note = document.querySelector("#costNote");
     if (note) {
       note.textContent = `${s.birds} hen${s.birds === 1 ? "" : "s"}, starting with ${s.start}, ${s.freezing ? "freezing winters" : "no hard freezes"}. Feed assumes about ${data.feedLbsPerBirdPerYear} lb per hen per year (about ${bags} bags of ${data.feedBagLbs} lb). ${data.label}`;
+    }
+    countCalculatorFinish();
+  }
+
+  function countCalculatorFinish() {
+    if (countedCalculatorFinish) return;
+    countedCalculatorFinish = true;
+    if (typeof countGoatcounterEvent === "function") {
+      countGoatcounterEvent("calculator-finish", "Calculator finish");
+      return;
+    }
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: "calculator-finish", title: "Calculator finish", event: true });
     }
   }
 
