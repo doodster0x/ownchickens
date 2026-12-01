@@ -12,8 +12,8 @@
  *    lowest numeric flock cap. The card still says which city that is.
  *    No ideas when the ZIP is not in the verified database.
  *    When that primary city allows chickens (a hens-only rule still counts),
- *    a short Year One Starter link follows the starter card. Bans and
- *    unverified ZIPs do not get it.
+ *    a short link to the 2-page starter checklist (starter.html) follows the
+ *    starter card. Bans and unverified ZIPs do not get it.
  */
 (function () {
   // Direct product URL. Do not add an Associates tag or data-amazon-search;
@@ -485,13 +485,12 @@
     return flockCap(rec && rec.chickenLimit) !== 0;
   }
 
-  function coursePromoHtml() {
+  function starterPromoHtml() {
     return `
-      <aside class="course-promo" aria-labelledby="course-promo-zip">
-        <p class="eyebrow">Year One Starter</p>
-        <h2 id="course-promo-zip">Allowed here. Planning your first year?</h2>
-        <p>This lookup stays free, and Module 1 of <cite>First 90 Days With Backyard Chickens</cite> is a guided pass through your ZIP result, permits, and a neighbor script, then budget, breeds, and coop basics.</p>
-        <a class="button secondary-dark" href="course.html">See the Year One Starter</a>
+      <aside class="course-promo" aria-labelledby="starter-promo-zip">
+        <p class="eyebrow">2-page starter</p>
+        <h2 id="starter-promo-zip">Hens look allowed here. Before you buy birds, get the 2-page starter checklist.</h2>
+        <a class="button secondary-dark" href="starter.html">Get the 2-page starter checklist</a>
       </aside>`;
   }
 
@@ -701,7 +700,7 @@
         html += recordHtml(rec);
         if (rec === primary) {
           html += starterHtml(rec, placeFor(places, rec), recs.length);
-          if (chickensAllowed(rec)) html += coursePromoHtml();
+          if (chickensAllowed(rec)) html += starterPromoHtml();
         }
       });
       html += `<p class="zip-note">ZIP codes can cross city limits. Confirm your address is inside the city before relying on this.</p>`;
