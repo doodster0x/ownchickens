@@ -251,13 +251,21 @@ function setupAnalytics() {
 /* ---------- GoatCounter events ----------
  * Page visits are counted by the GoatCounter tag in each page's head.
  * These extra events use the same call as the ZIP lookup in zip-lookup.js:
- * a fixed path and title, with event: true. Nothing is saved in the browser,
- * and nothing the visitor typed is included (no ZIP code, city, flock size, or email).
+ * a fixed path and title, with event: true. The events themselves are not
+ * saved in the browser, and nothing the visitor typed is included (no ZIP
+ * code, city, flock size, email, or license key).
  * Course links use course-click-zip, course-click-checklist,
  * course-click-calculator, or course-click-other. A click on the ZIP result
  * link to starter.html uses starter-click-zip. No other starter link is counted.
+ * A premium buy click uses premium-buy. A premium unlock click uses
+ * premium-unlock. The license key is not part of either event.
+ * The one thing this site writes to local storage is a buyer's license key
+ * after a successful unlock (ownchickens.premiumLicenseKey in seasonal-jobs.js).
+ * That is separate from these events. See privacy.html.
  * GoatCounter also sends the current page's query string as q. These events
- * clear q so a ?zip= in the URL is not stored with them.
+ * clear q so a ?zip= in the URL is not stored with them. seasonal-jobs.js
+ * removes ?key= before the GoatCounter tag runs, so a license key in the
+ * address bar is not part of the page view either.
  * If count.js is still loading, wait for it once. If it never loads, skip.
  */
 
@@ -345,9 +353,24 @@ function checklistDownloadEvent(pagePath) {
   return { path: "checklist-download", title: "Checklist download" };
 }
 
+function premiumClickEvent(target) {
+  if (!target || typeof target.closest !== "function") return null;
+  const control = target.closest("[data-premium]");
+  if (!control) return null;
+  const kind = control.getAttribute("data-premium");
+  if (kind === "buy") return { path: "premium-buy", title: "Premium buy click" };
+  if (kind === "unlock") return { path: "premium-unlock", title: "Premium unlock click" };
+  return null;
+}
+
 function onCountedLinkClick(event) {
   const target = event.target;
   if (!target || typeof target.closest !== "function") return;
+  const premium = premiumClickEvent(target);
+  if (premium) {
+    countGoatcounterEvent(premium.path, premium.title);
+    return;
+  }
   const link = target.closest("a");
   if (!link) return;
   const href = link.getAttribute("href");
@@ -460,5 +483,6 @@ if (typeof module !== "undefined" && module.exports) {
     courseClickEvent: courseClickEvent,
     starterClickEvent: starterClickEvent,
     checklistDownloadEvent: checklistDownloadEvent,
+    premiumClickEvent: premiumClickEvent,
   };
 }

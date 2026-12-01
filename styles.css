@@ -1888,3 +1888,91 @@ h1, h2, h3, .zip-results-title { font-family: "Iowan Old Style", "Palatino Linot
 @media (max-width: 700px) {
   .course-hero h1 { max-width: none; }
 }
+
+.premium-price {
+  margin: 0;
+  color: var(--clay);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.premium-unlock h2 {
+  margin-top: 8px;
+}
+
+.premium-actions,
+.premium-key-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  margin-top: 16px;
+}
+
+.premium-key {
+  flex: 1 1 240px;
+  display: grid;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.premium-key input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  background: #fff;
+}
+
+.premium-unlock a.button.primary,
+.premium-unlock button.button.primary {
+  color: #fff;
+}
+
+.premium-checkout-note,
+.premium-status {
+  margin: 12px 0 0;
+}
+
+.premium-status.is-error {
+  color: var(--clay);
+  font-weight: 700;
+}
+
+a.premium-forget {
+  display: inline-block;
+  margin-top: 8px;
+}
+
+.premium-placeholder-note {
+  margin: 14px 0 8px;
+  color: var(--gold-text);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.premium-filler {
+  filter: blur(7px);
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.premium-filler p {
+  margin-top: 0;
+}
+
+@media print {
+  .premium-filler {
+    filter: blur(8px);
+  }
+}

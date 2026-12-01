@@ -21,6 +21,8 @@ Static HTML, CSS and vanilla JavaScript, hosted on GitHub Pages. There is no bui
 | `laws.html`, `laws/*.html`, `data/local-laws.json` | Law finder, verified city pages, and the city data |
 | `checklist.html` | Printable First-Year Starter Checklist |
 | `privacy.html` | Privacy, affiliate disclosure (`#affiliate-disclosure`), accuracy and corrections |
+| `seasonal-jobs.html`, `seasonal-jobs.js` | Paid monthly and seasonal jobs teaser. Noindex and unlisted until launch. Blurred lorem filler only; the license key unlocks HTML that is not in this repo. `localStorage` key `ownchickens.premiumLicenseKey` |
+| `worker/` | Draft Cloudflare Worker (not deployed, excluded from Jekyll). Verifies a Gumroad license. Premium HTML stays in Worker KV or a secret |
 | `site-config.js` | **The one place to configure affiliates, analytics, and corrections** |
 | `script.js` | Mobile nav, law finder, Amazon links, analytics loader, print buttons |
 | `styles.css` | Shared styles (including print styles) |
@@ -37,7 +39,9 @@ Every Amazon link uses `data-amazon-search="..."`. When `affiliates.amazonTag` i
 
 ### Analytics (GoatCounter)
 
-GoatCounter (`https://ownchickens.goatcounter.com/count`) is a privacy-friendly, cookie-free counter. Its script tag is in the `<head>` of every page: new pages get it from `tools/layout.py`, and `python3 tools/sync_layout.py` adds it to any page missing it. `404.html` is the exception. GitHub Pages serves that file at the missing URL, so the sync script sets `window.goatcounter` to count those hits as `/404` with the requested path in the title. That keeps a missing URL out of the stats for a real page added later. `analytics.provider` in `site-config.js` stays empty so visits are not counted twice; the loader is only for swapping to another provider. `privacy.html` describes GoatCounter.
+GoatCounter (`https://ownchickens.goatcounter.com/count`) is a privacy-friendly, cookie-free counter. It does not use local storage, and its events do not include a license key, ZIP code, or anything a visitor typed. Its script tag is in the `<head>` of every page: new pages get it from `tools/layout.py`, and `python3 tools/sync_layout.py` adds it to any page missing it. `404.html` is the exception. GitHub Pages serves that file at the missing URL, so the sync script sets `window.goatcounter` to count those hits as `/404` with the requested path in the title. That keeps a missing URL out of the stats for a real page added later. `analytics.provider` in `site-config.js` stays empty so visits are not counted twice; the loader is only for swapping to another provider. `privacy.html` describes GoatCounter.
+
+The site stores nothing in the browser unless a buyer unlocks premium content. Then `seasonal-jobs.js` saves the license key in `localStorage` under `ownchickens.premiumLicenseKey`. Entering a key sends it to the unlock Worker, which checks it with Gumroad. `UNLOCK_ENDPOINT` is empty until that Worker is deployed, and the paid HTML is not in this repository. See `privacy.html` and `worker/README.md`.
 
 ### Corrections
 
@@ -74,7 +78,7 @@ Re-check sources and update the dates at least yearly. Fees often change each Ja
 2. Shared navigation lives in `tools/layout.py`. After editing it, run `python3 tools/sync_layout.py`. That rewrites the header, footer, and All Guides sidebars, and makes sure `site-config.js` loads first.
    - Header: Guides, Laws, Costs, and Check your ZIP (`MAIN_NAV` and `NAV_CTA`). Footer: `FOOTER_LINKS`.
    - All Guides sidebar: `GUIDE_NAV` is the required top-to-bottom order: All guides, Get Your Flock, Housing, Feeding, Daily Care, Breeds, Predators, Health, Biosecurity. New guide pages must use this same order. If the order ever changes, update `GUIDE_NAV` and every page that has this sidebar in the same change, never one page alone.
-3. After adding or removing pages, run `python3 tools/build_sitemap.py`. Pages marked `noindex` are skipped.
+3. After adding or removing pages, run `python3 tools/build_sitemap.py`. Pages marked `noindex` are skipped, except `seasonal-jobs.html`, which stays in the sitemap while it is noindex.
 4. Before pushing, run `python3 tools/check_site.py`. It checks tag balance, duplicate ids, internal links and anchors, image alt text, meta/OG/canonical tags, JSON-LD, FAQPage content, data files, law records, sitemap coverage, and that every All Guides sidebar matches `GUIDE_NAV`.
 
 New pages should copy an existing page's head: a unique title and description, canonical, OG/Twitter tags, a breadcrumb plus Article/BlogPosting JSON-LD, and a FAQPage only when the FAQ is visible on the page.

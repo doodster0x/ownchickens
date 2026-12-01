@@ -11,9 +11,12 @@ window.OWN_CHICKENS_CONFIG = {
   },
 
   analytics: {
-    // GoatCounter (privacy-friendly, no cookies) is added directly to the
-    // <head> of every page (see tools/sync_layout.py), so nothing is needed
-    // here. 404.html counts as /404 instead of the missing URL. Leave provider
+    // GoatCounter (privacy-friendly, no cookies, and it does not use local
+    // storage) is added directly to the <head> of every page (see
+    // tools/sync_layout.py), so nothing is needed here. The only local
+    // storage on this site is a buyer's premium license key, and only after
+    // they unlock: ownchickens.premiumLicenseKey in seasonal-jobs.js.
+    // 404.html counts as /404 instead of the missing URL. Leave provider
     // empty to avoid counting visits twice. This loader
     // remains for trying another provider instead (remove the GoatCounter
     // tag first):

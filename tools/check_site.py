@@ -290,6 +290,15 @@ def main() -> int:
     for rel, p in parsed.items():
         if p.meta.get("robots") != "noindex" and expected_canonical(rel) not in locs:
             errors.append(f"sitemap.xml: missing {expected_canonical(rel)}")
+    # seasonal-jobs.html is noindex until launch and is still listed.
+    seasonal_jobs = f"{layout.SITE}/seasonal-jobs.html"
+    if seasonal_jobs not in locs:
+        errors.append(f"sitemap.xml: missing {seasonal_jobs} (listed while noindex, until launch)")
+    for rel, text in page_text.items():
+        if rel == "seasonal-jobs.html":
+            continue
+        if re.search(r"""href=(["'])[^"']*seasonal-jobs\.html""", text):
+            errors.append(f"{rel}: links to seasonal-jobs.html; keep that page unlisted until launch")
 
     check_all_guides_sidebars(pages)
 
