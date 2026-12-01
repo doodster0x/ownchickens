@@ -23,6 +23,66 @@ SITE = "https://ownchickens.com"
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OG_IMAGE = f"{SITE}/assets/backyard-coop-hero-1200.jpg"
 
+# GitHub Pages cannot set response headers. These <meta> tags are the
+# equivalent. A meta Content-Security-Policy cannot use frame-ancestors,
+# report-uri, or sandbox, so those directives are not included.
+#
+# Hosts the HTML, CSS, and JS actually load:
+#   https://gc.zgo.at                         GoatCounter count.js
+#   https://ownchickens.goatcounter.com       count beacon, and count.js's
+#                                             image fallback if sendBeacon fails
+#   https://api.zippopotam.us                 ZIP to city/state
+#   https://geo.fcc.gov                       county lookup
+# Same-origin files cover styles, images, fonts, and data/*.json.
+# There are no external fonts, images, stylesheets, or iframes.
+# style-src has no 'unsafe-inline' (no <style> blocks). style-src-attr does,
+# because pages use style="" attributes. script-src 'unsafe-inline' is only
+# for a page that has a real inline script. JSON-LD is not one: it is not run.
+REFERRER_POLICY = "strict-origin-when-cross-origin"
+_INLINE_SCRIPT_RE = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.I | re.S)
+_JSONLD_TYPE_RE = re.compile(r"""\btype\s*=\s*["']application/ld\+json["']""", re.I)
+_SCRIPT_SRC_RE = re.compile(r"\bsrc\s*=", re.I)
+
+
+def has_inline_script(text: str) -> bool:
+    """True when the page has an inline script the browser will execute."""
+    for attrs, body in _INLINE_SCRIPT_RE.findall(text):
+        if _JSONLD_TYPE_RE.search(attrs) or _SCRIPT_SRC_RE.search(attrs):
+            continue
+        if body.strip():
+            return True
+    return False
+
+
+def content_security_policy(allow_inline_script: bool = False) -> str:
+    script_src = "script-src 'self'"
+    if allow_inline_script:
+        script_src += " 'unsafe-inline'"
+    script_src += " https://gc.zgo.at"
+    return "; ".join(
+        [
+            "default-src 'self'",
+            script_src,
+            "style-src 'self'",
+            "style-src-attr 'unsafe-inline'",
+            "img-src 'self' https://ownchickens.goatcounter.com",
+            "font-src 'self'",
+            "connect-src 'self' https://api.zippopotam.us https://geo.fcc.gov https://ownchickens.goatcounter.com",
+            "frame-src 'none'",
+            "object-src 'none'",
+            "base-uri 'self'",
+            "form-action 'self'",
+        ]
+    )
+
+
+def security_meta_block(allow_inline_script: bool = False) -> str:
+    csp = content_security_policy(allow_inline_script=allow_inline_script)
+    return (
+        f'    <meta name="referrer" content="{REFERRER_POLICY}" />\n'
+        f'    <meta http-equiv="Content-Security-Policy" content="{csp}" />'
+    )
+
 # (href relative to site root, label)
 MAIN_NAV = [
     ("guides.html", "Guides"),
@@ -288,6 +348,7 @@ def page(
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+{security_meta_block()}
     <meta name="description" content="{esc(description)}" />
     <title>{esc(title)}</title>
     <link rel="canonical" href="{url}" />

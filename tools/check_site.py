@@ -1,5 +1,6 @@
 """Site sanity checks: HTML structure, internal links and anchors, images,
-JSON files, JSON-LD blocks, per-page meta, and sitemap coverage.
+JSON files, JSON-LD blocks, per-page meta, referrer and CSP meta tags,
+and sitemap coverage.
 
 Run:  python3 tools/check_site.py      (exit code 1 on any error)
 """
@@ -39,6 +40,7 @@ class PageParser(HTMLParser):
         self.structure_errors: list[str] = []
         self.has_skip = False
         self.has_main = False
+        self.csp_values: list[str] = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -65,6 +67,8 @@ class PageParser(HTMLParser):
             key = a.get("name") or a.get("property")
             if key:
                 self.meta[key] = a.get("content", "")
+            if (a.get("http-equiv") or "").lower() == "content-security-policy":
+                self.csp_values.append(a.get("content", ""))
         if tag == "link" and a.get("rel") == "canonical":
             self.canonical = a.get("href")
         if tag == "title":
@@ -165,10 +169,13 @@ def check_all_guides_sidebars(pages: list[str]) -> None:
 def main() -> int:
     pages = sorted(html_files())
     parsed: dict[str, PageParser] = {}
+    page_text: dict[str, str] = {}
     for rel in pages:
         p = PageParser()
         with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
-            p.feed(fh.read())
+            text = fh.read()
+        page_text[rel] = text
+        p.feed(text)
         p.close()
         parsed[rel] = p
 
@@ -186,6 +193,26 @@ def main() -> int:
             errors.append(f"{where}: missing skip link")
         if not p.has_main:
             errors.append(f"{where}: missing <main id=\"main\">")
+        head, sep, _rest = page_text[rel].partition("</head>")
+        if not sep:
+            errors.append(f"{where}: missing </head>")
+        else:
+            if 'name="referrer"' not in head:
+                errors.append(f"{where}: referrer meta is missing from <head>")
+            if 'http-equiv="Content-Security-Policy"' not in head:
+                errors.append(f"{where}: Content-Security-Policy meta is missing from <head>")
+        if p.meta.get("referrer") != layout.REFERRER_POLICY:
+            errors.append(
+                f"{where}: referrer meta is {p.meta.get('referrer')!r}, expected {layout.REFERRER_POLICY!r}"
+            )
+        expected_csp = layout.content_security_policy(
+            allow_inline_script=layout.has_inline_script(page_text[rel])
+        )
+        if p.csp_values != [expected_csp]:
+            errors.append(f"{where}: Content-Security-Policy meta is {p.csp_values!r}, expected {[expected_csp]!r}")
+        for forbidden in ("frame-ancestors", "report-uri", "sandbox"):
+            if any(forbidden in value for value in p.csp_values):
+                errors.append(f"{where}: CSP meta must not use {forbidden}")
         for line in p.imgs_missing_alt:
             errors.append(f"{where}: <img> without alt on line {line}")
         noindex = p.meta.get("robots") == "noindex"
