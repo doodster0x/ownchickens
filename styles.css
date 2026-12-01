@@ -1539,8 +1539,16 @@ main:focus {
     padding: 0;
   }
 
-  .guide-layout {
+  .guide-layout,
+  .guides-hub {
     display: block;
+    width: 100%;
+  }
+
+  .guides-tools {
+    position: static;
+    max-height: none;
+    overflow: visible;
   }
 
   .guide-card {
@@ -1971,8 +1979,103 @@ a.premium-forget {
   margin-top: 0;
 }
 
+/* Guides hub: numbered steps beside a sticky Free tools panel.
+   On narrow screens the tools sit between the two guide groups. */
+
+.guides-hub {
+  width: min(1160px, calc(100% - 40px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  column-gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+}
+
+.guides-hub > .section {
+  width: auto;
+  margin: 0;
+}
+
+.guides-before {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.guides-keep {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.guides-tools {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  position: sticky;
+  top: 96px;
+  align-self: start;
+  padding: 56px 0 0;
+}
+
+.guides-tools h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  line-height: 1.1;
+}
+
+.guides-tools .card-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 961px) {
+  .guides-before .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guides-tools .card-grid {
+    gap: 12px;
+  }
+
+  .guides-tools .link-card {
+    padding: 16px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 960px) {
+  .guides-hub {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guides-before,
+  .guides-keep,
+  .guides-tools {
+    grid-column: 1;
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .guides-before { grid-row: 1; }
+  .guides-tools { grid-row: 2; }
+  .guides-keep { grid-row: 3; }
+
+  .guides-tools .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+}
+
 @media print {
   .premium-filler {
     filter: blur(8px);
+  }
+
+  .guides-hub {
+    display: block;
+    width: 100%;
+  }
+
+  .guides-tools {
+    position: static;
+    max-height: none;
+    overflow: visible;
   }
 }
