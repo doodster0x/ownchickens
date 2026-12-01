@@ -253,6 +253,9 @@ function setupAnalytics() {
  * These extra events use the same call as the ZIP lookup in zip-lookup.js:
  * a fixed path and title, with event: true. Nothing is saved in the browser,
  * and nothing the visitor typed is included (no ZIP code, city, flock size, or email).
+ * Course links use course-click-zip, course-click-checklist,
+ * course-click-calculator, or course-click-other. A click on the ZIP result
+ * link to starter.html uses starter-click-zip. No other starter link is counted.
  * GoatCounter also sends the current page's query string as q. These events
  * clear q so a ?zip= in the URL is not stored with them.
  * If count.js is still loading, wait for it once. If it never loads, skip.
@@ -289,24 +292,31 @@ function countGoatcounterEvent(path, title) {
   window.setTimeout(send, 0);
 }
 
-function isCourseHref(href, pageOrigin) {
-  if (!href) return false;
+function pageFileFromHref(href, pageOrigin) {
+  if (!href) return "";
   const trimmed = String(href).trim();
-  if (!trimmed || /^(#|mailto:|tel:|javascript:)/i.test(trimmed)) return false;
-  if (trimmed.startsWith("//")) return false;
+  if (!trimmed || /^(#|mailto:|tel:|javascript:)/i.test(trimmed)) return "";
+  if (trimmed.startsWith("//")) return "";
   let path = trimmed;
   if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) {
     let url;
     try {
       url = new URL(trimmed);
     } catch (err) {
-      return false;
+      return "";
     }
-    if (!pageOrigin || url.origin !== pageOrigin) return false;
+    if (!pageOrigin || url.origin !== pageOrigin) return "";
     path = url.pathname;
   }
-  const file = path.split("#")[0].split("?")[0].split("/").pop().toLowerCase();
-  return file === "course.html";
+  return path.split("#")[0].split("?")[0].split("/").pop().toLowerCase();
+}
+
+function isCourseHref(href, pageOrigin) {
+  return pageFileFromHref(href, pageOrigin) === "course.html";
+}
+
+function isStarterHref(href, pageOrigin) {
+  return pageFileFromHref(href, pageOrigin) === "starter.html";
 }
 
 function courseClickEvent(href, pagePath, inZipResults, pageOrigin) {
@@ -325,27 +335,33 @@ function courseClickEvent(href, pagePath, inZipResults, pageOrigin) {
   return { path: path, title: titles[path] };
 }
 
+function starterClickEvent(href, _pagePath, inZipResults, pageOrigin) {
+  if (!isStarterHref(href, pageOrigin) || !inZipResults) return null;
+  return { path: "starter-click-zip", title: "Starter link from ZIP results" };
+}
+
 function checklistDownloadEvent(pagePath) {
   if (!/(^|\/)checklist\.html$/i.test(pagePath || "")) return null;
   return { path: "checklist-download", title: "Checklist download" };
 }
 
-function onCourseLinkClick(event) {
+function onCountedLinkClick(event) {
   const target = event.target;
   if (!target || typeof target.closest !== "function") return;
   const link = target.closest("a");
   if (!link) return;
-  const info = courseClickEvent(
-    link.getAttribute("href"),
-    window.location.pathname || "",
-    Boolean(link.closest("#zipResults")),
-    window.location.origin || "",
-  );
+  const href = link.getAttribute("href");
+  const pagePath = window.location.pathname || "";
+  const inZipResults = Boolean(link.closest("#zipResults"));
+  const pageOrigin = window.location.origin || "";
+  const info =
+    courseClickEvent(href, pagePath, inZipResults, pageOrigin) ||
+    starterClickEvent(href, pagePath, inZipResults, pageOrigin);
   if (!info) return;
   countGoatcounterEvent(info.path, info.title);
 }
 
-document.addEventListener("click", onCourseLinkClick);
+document.addEventListener("click", onCountedLinkClick);
 
 /* ---------- Print buttons ----------
  * checklist.html's only save control is [data-print] ("Print this checklist").
@@ -440,7 +456,9 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     countGoatcounterEvent: countGoatcounterEvent,
     isCourseHref: isCourseHref,
+    isStarterHref: isStarterHref,
     courseClickEvent: courseClickEvent,
+    starterClickEvent: starterClickEvent,
     checklistDownloadEvent: checklistDownloadEvent,
   };
 }

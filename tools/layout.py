@@ -115,6 +115,7 @@ FOOTER_LINKS = [
     ("cost-calculator.html", "Costs"),
     ("supplies.html", "Supplies"),
     ("checklist.html", "Starter checklist"),
+    ("starter.html", "2-page starter"),
     ("course.html", "Year One Starter"),
     ("reviews/", "Buying guides"),
     ("blog/", "Blog"),

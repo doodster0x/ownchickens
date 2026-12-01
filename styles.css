@@ -1882,6 +1882,9 @@ h1, h2, h3, .zip-results-title { font-family: "Iowan Old Style", "Palatino Linot
   width: auto;
   margin: 0 0 16px;
 }
+.zip-results .course-promo h2 {
+  margin-bottom: 14px;
+}
 @media (max-width: 700px) {
   .course-hero h1 { max-width: none; }
 }
