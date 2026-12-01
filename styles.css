@@ -970,7 +970,7 @@ main:focus {
   outline: none;
 }
 
-/* ---------- Shared additions (guides, tools, signup, footer) ---------- */
+/* ---------- Shared additions (guides, tools, footer) ---------- */
 
 .site-footer > div {
   display: grid;
@@ -1025,9 +1025,7 @@ main:focus {
 }
 
 .guide-card a,
-.prose a,
-.signup-fine a,
-.signup-status a {
+.prose a {
   color: var(--leaf-dark);
   font-weight: 700;
 }
@@ -1128,89 +1126,10 @@ main:focus {
   font: inherit;
 }
 
-/* Signup box */
-
-.signup {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr);
-  gap: clamp(20px, 4vw, 48px);
-  align-items: center;
-  width: min(1160px, calc(100% - 40px));
-  margin: 0 auto 72px;
-  padding: clamp(22px, 4vw, 40px);
-  border: 1px solid var(--gold);
-  border-radius: var(--radius);
-  background: #fff8ea;
-  box-shadow: 0 16px 42px rgba(40, 38, 28, 0.08);
-}
-
-.guide-content .signup,
-.law-layout .signup {
-  width: 100%;
-  margin: 0;
-  grid-template-columns: 1fr;
-}
-
-.signup h2 {
-  margin: 0;
-  font-size: clamp(1.5rem, 3vw, 2.2rem);
-  line-height: 1.1;
-}
-
-.signup-copy p:not(.eyebrow) {
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.signup-form label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 800;
-}
-
-.signup-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.signup-row input {
-  flex: 1 1 220px;
-  min-height: 46px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  font: inherit;
-  background: #fff;
-}
-
-.signup-row input:focus-visible,
 .tool-form input:focus-visible,
 .tool-form select:focus-visible {
   outline-offset: 0;
   border-color: var(--leaf-dark);
-}
-
-.signup-status {
-  min-height: 1.4em;
-  margin: 10px 0 0;
-  line-height: 1.5;
-}
-
-.signup-status[data-state="error"] {
-  color: #9b2c12;
-  font-weight: 700;
-}
-
-.signup-status[data-state="info"],
-.signup-status[data-state="success"] {
-  color: var(--leaf-dark);
-}
-
-.signup-fine {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 0.88rem;
 }
 
 /* Cards for hubs, blog, reviews, city lists */
@@ -1577,7 +1496,6 @@ main:focus {
 }
 
 @media (max-width: 960px) {
-  .signup,
   .tier-results,
   .footer-columns {
     grid-template-columns: 1fr;
@@ -1588,7 +1506,6 @@ main:focus {
   .site-header,
   .site-footer,
   .skip-link,
-  .signup,
   .no-print,
   .guide-nav {
     display: none !important;
@@ -1647,10 +1564,6 @@ main:focus {
   }
 }
 
-main > .signup {
-  margin-top: 72px;
-}
-
 .guide-layout > *,
 .guide-content > *,
 .law-layout > *,
@@ -1699,97 +1612,6 @@ main > .signup {
 .blog-seasons h2:first-child { margin-top: 0; }
 .blog-seasons > p { margin: 4px 0 16px; color: var(--muted, #5b6157); }
 
-/* MailerLite embedded form: keep it inside the signup box and readable */
-.signup .ml-embedded {
-  min-width: 0;
-}
-
-/* When the MailerLite embed replaces our copy + form, use one full-width,
- * centered column and stretch MailerLite's fixed-width containers. */
-/* :not(#ml-a):not(#ml-b) only raises specificity above MailerLite's #mlb2-<id> rules. */
-.signup.signup--ml:not(#ml-a):not(#ml-b) {
-  display: block;
-  text-align: center;
-}
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-embedded,
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-embedContainer,
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-embedWrapper,
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-embedWrapper.embedForm {
-  width: 100% !important;
-  max-width: 640px !important;
-  margin: 0 auto !important;
-  float: none !important;
-  display: block !important;
-}
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-embedWrapper {
-  background: transparent !important;
-  border: 0 !important;
-}
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-embedBody,
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-successBody {
-  padding: 0 !important;
-}
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-embedContent,
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-successContent {
-  text-align: center !important;
-  margin-bottom: 18px !important;
-}
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-embedContent h4,
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-successContent h4 {
-  text-align: center !important;
-  font-size: clamp(1.4rem, 3vw, 1.9rem) !important;
-  line-height: 1.2 !important;
-  word-break: normal !important;
-}
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-embedPermissionsContent p {
-  text-align: center !important;
-}
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-embedContent p,
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-successContent p {
-  text-align: center !important;
-}
-@media (min-width: 640px) {
-  .signup.signup--ml:not(#ml-a):not(#ml-b) .ml-embedded form {
-    display: flex !important;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: stretch;
-  }
-  .signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-formContent {
-    flex: 1 1 260px !important;
-    width: auto !important;
-    margin: 0 !important;
-  }
-  .signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-fieldRow,
-  .signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-fieldRow.ml-last-item {
-    margin: 0 !important;
-  }
-  .signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-embedSubmit {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    margin: 0 !important;
-  }
-  .signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-embedSubmit button {
-    width: auto !important;
-    height: 100% !important;
-    padding-left: 24px !important;
-    padding-right: 24px !important;
-    white-space: nowrap;
-  }
-  .signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-formContent { order: 1; }
-  .signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-embedSubmit { order: 2; }
-  .signup.signup--ml:not(#ml-a):not(#ml-b) .ml-embedded form > :not(.ml-form-formContent):not(.ml-form-embedSubmit) {
-    order: 3;
-    flex-basis: 100%;
-  }
-  .signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-embedPermissions { margin: 4px 0 0 !important; }
-}
-
-.signup .ml-embedded[hidden],
-.signup .signup-form[hidden] {
-  display: none;
-}
-
 /* ---------- Simple home page + ZIP lookup ---------- */
 .home-simple { max-width: 760px; margin: 0 auto; padding: 0 20px; }
 .zip-hero { padding: clamp(48px, 10vw, 110px) 0 40px; text-align: center; }
@@ -1821,7 +1643,6 @@ main > .signup {
 .zip-note { color: var(--muted); font-size: 0.95rem; }
 .zip-loading, .zip-error-box { padding: 14px; border: 1px dashed var(--line); border-radius: var(--radius); }
 .button.secondary-dark { background: var(--leaf-dark); color: #fff; }
-.home-simple .signup { width: 100%; max-width: 640px; margin: 40px auto 60px; }
 .site-footer-slim { padding: 22px 20px; text-align: center; }
 .site-footer-slim nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-bottom: 10px; }
 .site-footer-slim p { font-size: 0.88rem; margin: 0 auto; max-width: 46em; }
@@ -1829,7 +1650,6 @@ main > .signup {
 @media (max-width: 960px) { .home-simple .zip-hero { padding-top: 110px; } }
 
 /* Home hero photo behind the ZIP box */
-.signup .signup-copy[hidden] { display: none; }
 .zip-hero-photo-wrap { position: relative; overflow: hidden; padding: clamp(28px, 7vw, 80px) 16px 40px; isolation: isolate; }
 .zip-hero-photo { position: absolute; inset: 0; z-index: -1; }
 .zip-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block; }
@@ -1855,21 +1675,6 @@ main > .signup {
   .home-simple .zip-hero-photo-wrap { margin-top: 72px; padding: 0 0 20px; background: #fff; box-shadow: var(--shadow); }
   .home-simple .zip-hero-photo-wrap .zip-hero-panel { box-shadow: 0 -6px 20px rgba(0,0,0,.12); }
 }
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-embedSubmit button.primary {
-  background: var(--clay) !important;
-  border-color: var(--clay) !important;
-  border-radius: var(--radius) !important;
-  min-height: 46px;
-}
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-fieldRow input {
-  min-height: 46px;
-  border-radius: var(--radius) !important;
-}
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-embedPermissions,
-.signup.signup--ml:not(#ml-a):not(#ml-b) .ml-form-embedSubmit {
-  float: none !important;
-}
-
 /* ---------- Design polish (warm farm palette) ---------- */
 :root {
   --ink: #2a2118; --muted: #5f5446; --paper: #fbf6ec; --line: #e4d8c3;
@@ -1942,7 +1747,6 @@ h1, h2, h3, .zip-results-title { font-family: "Iowan Old Style", "Palatino Linot
 .zip-next ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .zip-next a { display: inline-block; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--leaf-dark); font-weight: 700; text-decoration: none; }
 .zip-next a:hover, .zip-next a:focus-visible { background: var(--leaf-dark); color: #fff; }
-.home-simple .signup { border-radius: 18px; background: var(--cream); border: 1px solid var(--line); }
 .site-footer-slim { background: var(--leaf-dark); color: #f4ecdc; }
 .site-footer-slim a { color: #fff; }
 @media (max-width: 640px) {
