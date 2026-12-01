@@ -4,6 +4,8 @@
 # The custom domain is taken from CNAME in the repository, not from the built files.
 exclude:
   - tools
+  # Draft Cloudflare Worker (unlock-worker.js). Not the site, and not deployed.
+  - worker
   - README.md
   - Gemfile
   - Gemfile.lock

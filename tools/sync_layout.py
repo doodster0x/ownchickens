@@ -55,7 +55,7 @@ GOATCOUNTER_SCRIPT_RE = re.compile(
 GOATCOUNTER_CONFIG_RE = re.compile(
     r"[ \t]*<script>\s*window\.goatcounter\s*=[\s\S]*?</script>[ \t]*\n?"
 )
-SKIP_DIRS = {".git", "tools", "assets", "data", "node_modules"}
+SKIP_DIRS = {".git", "tools", "assets", "data", "node_modules", "worker"}
 VIEWPORT_META = '<meta name="viewport" content="width=device-width, initial-scale=1" />'
 REFERRER_META_RE = re.compile(
     r"^[ \t]*<meta\b[^>]*\bname=[\"']referrer[\"'][^>]*>[ \t]*\r?\n",

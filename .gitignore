@@ -5,4 +5,7 @@ __pycache__/
 *.pem
 *.key
 secrets/
+# Local Worker secrets and Wrangler state. Never commit these.
+worker/.dev.vars
+.wrangler/
 .DS_Store

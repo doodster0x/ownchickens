@@ -35,6 +35,12 @@ OG_IMAGE = f"{SITE}/assets/backyard-coop-hero-1200.jpg"
 #   https://geo.fcc.gov                       county lookup
 # Same-origin files cover styles, images, fonts, and data/*.json.
 # There are no external fonts, images, stylesheets, or iframes.
+# seasonal-jobs.js sends a license key only when UNLOCK_ENDPOINT is an
+# https URL. That constant is empty until the Worker in worker/ is deployed,
+# so connect-src does not list a placeholder host. When the URL is real, set
+# UNLOCK_CONNECT_ORIGIN to that origin (scheme and host only) and re-run
+# python3 tools/sync_layout.py.
+UNLOCK_CONNECT_ORIGIN = ""
 # style-src has no 'unsafe-inline' (no <style> blocks). style-src-attr does,
 # because pages use style="" attributes. script-src 'unsafe-inline' is only
 # for a page that has a real inline script. JSON-LD is not one: it is not run.
@@ -54,11 +60,35 @@ def has_inline_script(text: str) -> bool:
     return False
 
 
+def unlock_connect_origin() -> str:
+    """Origin to add to connect-src, or "" while premium unlock is not live.
+
+    Empty, non-https, and values with a path or userinfo are ignored so a
+    placeholder never widens the policy.
+    """
+    origin = UNLOCK_CONNECT_ORIGIN.strip().rstrip("/")
+    if not origin.startswith("https://"):
+        return ""
+    rest = origin[len("https://") :]
+    if not rest or any(char in rest for char in "/@?#\\ "):
+        return ""
+    return origin
+
+
 def content_security_policy(allow_inline_script: bool = False) -> str:
     script_src = "script-src 'self'"
     if allow_inline_script:
         script_src += " 'unsafe-inline'"
     script_src += " https://gc.zgo.at"
+    connect = [
+        "'self'",
+        "https://api.zippopotam.us",
+        "https://geo.fcc.gov",
+        "https://ownchickens.goatcounter.com",
+    ]
+    unlock_origin = unlock_connect_origin()
+    if unlock_origin:
+        connect.append(unlock_origin)
     return "; ".join(
         [
             "default-src 'self'",
@@ -67,7 +97,7 @@ def content_security_policy(allow_inline_script: bool = False) -> str:
             "style-src-attr 'unsafe-inline'",
             "img-src 'self' https://ownchickens.goatcounter.com",
             "font-src 'self'",
-            "connect-src 'self' https://api.zippopotam.us https://geo.fcc.gov https://ownchickens.goatcounter.com",
+            "connect-src " + " ".join(connect),
             "frame-src 'none'",
             "object-src 'none'",
             "base-uri 'self'",
