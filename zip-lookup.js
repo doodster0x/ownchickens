@@ -233,7 +233,7 @@
     },
     WY: {
       ag: { label: "Wyoming Livestock Board: Animal Health", href: "https://wlsb.state.wy.us/animal-health/", detail: "State livestock and poultry health programs and disease reporting." },
-      ext: { label: "University of Wyoming Extension county offices", href: "https://www.uwyo.edu/uwe/county/" },
+      ext: { label: "University of Wyoming Extension county offices", href: "https://www.uwyo.edu/uwe/uwe-county-offices.html" },
     },
   };
 
