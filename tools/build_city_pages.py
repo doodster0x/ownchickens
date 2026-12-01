@@ -18,7 +18,7 @@ from urllib.parse import quote_plus
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import layout  # noqa: E402
-from layout import SITE, breadcrumb, esc, signup  # noqa: E402
+from layout import SITE, breadcrumb, esc  # noqa: E402
 
 # Public Google Form. script.js rebuilds the same URL on click from
 # data-correction plus the page canonical URL (see site-config.js corrections).
@@ -153,8 +153,6 @@ def city_page(rec: dict, all_recs: list[dict]) -> str:
               <li>Print the <a href="../checklist.html">First-Year Starter Checklist</a>.</li>
             </ul>
           </article>
-
-          {signup("law-" + rec['id'], "../", "Get help checking your local rules", "Join the list for the free starter checklist and a heads-up when we add or update verified city rules. No spam, unsubscribe anytime.")}
         </div>
       </section>
 

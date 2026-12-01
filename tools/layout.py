@@ -1,7 +1,7 @@
-"""Shared header, footer, head, and signup markup for Own Chickens pages.
+"""Shared header, footer, and head markup for Own Chickens pages.
 
 The site is plain static HTML. These helpers exist so the shared chrome
-(navigation, footer, signup box) stays identical on every page.
+(navigation and footer) stays identical on every page.
 
   python3 tools/sync_layout.py      # rewrite header, footer, and All Guides sidebars
   python3 tools/build_city_pages.py # regenerate laws/<city>.html from data
@@ -189,36 +189,6 @@ def guide_nav(current: str, prefix: str = "", label: str = "Guide pages", items=
     )
     return f"""<nav class="guide-nav" aria-label="{esc(label)}">{links}
         </nav>"""
-
-
-def signup(source: str, prefix: str = "", heading: str | None = None, body: str | None = None) -> str:
-    """Email capture box. Wiring lives in site-config.js and script.js.
-
-    With signup.provider "mailerlite", script.js hides this form and shows the
-    MailerLite embedded form instead. This form stays as the fallback when the
-    MailerLite script is blocked or fails to load; it never sends data itself.
-    """
-    heading = heading or "Get the free First-Year Chicken Starter Checklist"
-    body = body or (
-        "One printable page covering rules, setup, supplies, and the first month of care. "
-        "Join the list for the checklist plus occasional seasonal reminders. No spam, unsubscribe anytime."
-    )
-    return f"""<section class="signup" aria-labelledby="signup-{esc(source)}-title">
-        <div class="signup-copy">
-          <p class="eyebrow">Free starter checklist</p>
-          <h2 id="signup-{esc(source)}-title">{esc(heading)}</h2>
-          <p>{esc(body)}</p>
-        </div>
-        <form class="signup-form" data-signup data-source="{esc(source)}" action="{prefix}checklist.html" method="get" novalidate>
-          <label for="signup-{esc(source)}-email">Email address</label>
-          <div class="signup-row">
-            <input id="signup-{esc(source)}-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required data-signup-email />
-            <button class="button primary" type="submit">Send me the checklist</button>
-          </div>
-          <p class="signup-status" role="status" aria-live="polite" data-signup-status></p>
-          <p class="signup-fine">Prefer not to sign up? <a href="{prefix}checklist.html">Open the printable checklist</a> anytime. See our <a href="{prefix}privacy.html">privacy notes</a>.</p>
-        </form>
-      </section>"""
 
 
 def jsonld(obj: dict) -> str:
