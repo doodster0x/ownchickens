@@ -12,8 +12,8 @@
  *    lowest numeric flock cap. The card still says which city that is.
  *    No ideas when the ZIP is not in the verified database.
  *    When that primary city allows chickens (a hens-only rule still counts),
- *    a short link to the 2-page starter checklist (starter.html) follows the
- *    starter card. Bans and unverified ZIPs do not get it.
+ *    a short note that a starter packet is coming soon, with a plain link to
+ *    starter.html, follows the starter card. Bans and unverified ZIPs do not get it.
  */
 (function () {
   // Direct product URL. Do not add an Associates tag or data-amazon-search;
@@ -488,9 +488,8 @@
   function starterPromoHtml() {
     return `
       <aside class="course-promo" aria-labelledby="starter-promo-zip">
-        <p class="eyebrow">2-page starter</p>
-        <h2 id="starter-promo-zip">Hens look allowed here. Before you buy birds, get the 2-page starter checklist.</h2>
-        <a class="button secondary-dark" href="starter.html">Get the 2-page starter checklist</a>
+        <h2 id="starter-promo-zip">Hens look allowed here. A starter packet for first-time keepers is coming soon.</h2>
+        <a href="starter.html">See what's coming</a>
       </aside>`;
   }
 
