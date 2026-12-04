@@ -5545,5 +5545,304 @@
     "sourceLastChecked": "2026-12-01",
     "page": "laws/kalamazoo-mi.html",
     "verified": "2026-12-01"
+  },
+  {
+    "id": "lakewood-co",
+    "city": "Lakewood",
+    "state": "CO",
+    "stateName": "Colorado",
+    "zipCodes": [
+      "80215",
+      "80226",
+      "80227",
+      "80228",
+      "80232",
+      "80235"
+    ],
+    "zipPrefixes": [
+      "80215",
+      "80226",
+      "80227",
+      "80228",
+      "80232",
+      "80235"
+    ],
+    "aliases": [
+      "lakewood",
+      "city of lakewood",
+      "lakewood co"
+    ],
+    "summary": "Lakewood allows small animals under Zoning Ordinance Section 17.4.3.1.D (Article 4, adopted June 10, 2024). In R-1-43, R-1-18, R-1-12, and R-1-9, poultry is an accessory use: the opened section sets no hen count and does not ban roosters, and coops must be 15 feet from the side and rear lot lines. In R-1-6, R-2, M-N, M-G, M-C, M-E, and M-R, a city permit is required, the limit is 6 hens (or 6 ducks, or 5 ducks and 1 drake), and roosters are prohibited. The opened articles do not state the permit fee. These ZIP codes are also returned as Denver by postal lookup, so confirm the address is inside Lakewood.",
+    "chickenLimit": "Accessory use in R-1-43, R-1-18, R-1-12, and R-1-9: no hen count in Section 17.4.3.1.D.1. Limited use in R-1-6, R-2, M-N, M-G, M-C, M-E, and M-R: up to 6 hens, or 6 ducks, or 5 ducks and 1 drake (Section 17.4.3.1.D.2). Not marked allowed in R-MF, R-MH, C-R, C-L, L-I, or LI-RD on the opened use table",
+    "roosterRule": "Roosters are prohibited where hens are a limited use (Section 17.4.3.1.D.2). The accessory-use poultry standard (Section 17.4.3.1.D.1) does not state a rooster rule",
+    "permitRequired": "City permit required for the limited-use districts. No permit is stated for the accessory-use districts. The opened articles do not state the fee",
+    "prerequisites": [
+      "Check Table 17.4.1 for the zone. Animals, Small is accessory (A) in R-1-43, R-1-18, R-1-12, and R-1-9, and limited (L) in R-1-6, R-2, M-N, M-G, M-C, M-E, and M-R.",
+      "In a limited-use district, get the city permit before keeping hens, ducks, or drakes. The permit applies only to the occupant at the time of approval.",
+      "In a mixed-use district, hens, ducks, and drakes may be kept only where a single-family home or duplex exists as a nonconforming use."
+    ],
+    "rules": [
+      "Accessory-use poultry (Section 17.4.3.1.D.1.b): no more than one bird for every 4 square feet of coop floor area. The coop must be 15 feet from the side and rear property lines and behind the front edge of the primary structure. Birds must stay in an enclosure or a fenced area with a fence at least 4 feet tall.",
+      "Limited-use hens, ducks, and drakes (Section 17.4.3.1.D.2.a): maximum of 6 hens, or 6 ducks, or 5 ducks and 1 drake. Roosters are prohibited. Provide a predator-resistant enclosure with at least 6 square feet of living space per animal. The enclosure must be secure, roofed, and ventilated, no larger than 32 square feet, and no taller than 10 feet.",
+      "A limited-use enclosure or fenced area cannot be in the front yard and cannot be closer to a property line than the accessory-structure setbacks in Table 17.5.1. On the residential table opened in Article 5, those side and rear setbacks are 10 feet in R-1-43 and R-1-18, and 5 feet in R-1-12, R-1-9, R-1-6, and R-2. Accessory structures must sit behind the front edge of the primary structure. Mixed-use setbacks are in Table 17.5.2.",
+      "The yard fence for limited-use birds must be at least 4 feet tall. Slaughtering animals on the premises is prohibited (Section 17.4.3.1.D.3). The Director may revoke a limited-use permit for a zoning violation."
+    ],
+    "links": [
+      {
+        "label": "Lakewood Zoning Ordinance Article 4 (PDF)",
+        "detail": "Current use table and Section 17.4.3.1.D, Animals, Small. Article adopted June 10, 2024.",
+        "href": "https://www.lakewoodco.gov/files/assets/public/v/3/planning/development-assistance/pdfs/zoning-ordinance/2021-05-24-new-articles/article-4.pdf"
+      },
+      {
+        "label": "Lakewood Zoning Ordinance Article 5 (PDF)",
+        "detail": "Table 17.5.1 accessory-structure setbacks that the limited-use hen standard uses.",
+        "href": "https://www.lakewoodco.gov/files/assets/public/v/4/planning/development-assistance/pdfs/zoning-ordinance/2019-07-01-new-articles/article-5.pdf"
+      },
+      {
+        "label": "Lakewood Zoning Ordinance page",
+        "detail": "City index of the current zoning articles.",
+        "href": "https://www.lakewoodco.gov/Local-Government/Departments/Sustainability-and-Community-Development/Lakewood-Zoning-Ordinance"
+      }
+    ],
+    "sourceLastChecked": "2026-12-03",
+    "page": "laws/lakewood-co.html",
+    "verified": "2026-12-03"
+  },
+  {
+    "id": "lees-summit-mo",
+    "city": "Lee's Summit",
+    "state": "MO",
+    "stateName": "Missouri",
+    "zipCodes": [
+      "64063",
+      "64064",
+      "64081",
+      "64082",
+      "64086"
+    ],
+    "zipPrefixes": [
+      "64063",
+      "64064",
+      "64081",
+      "64082",
+      "64086"
+    ],
+    "aliases": [
+      "lees summit",
+      "lee's summit",
+      "city of lee's summit",
+      "city of lees summit"
+    ],
+    "summary": "Lee's Summit allows up to 6 female chickens per tract of land, or up to 8 on a residential parcel larger than one-half acre (Sec. 5-200, amended by Ord. No. 10334 on March 3, 2026). Roosters are not allowed. Those number and hens-only limits, and the enclosure rules, do not apply when the chickens are kept at least 400 feet from any other inhabitant's residence. Article VII does not create a chicken permit or fee.",
+    "chickenLimit": "Up to 6 female chickens per tract, or up to 8 on a residential parcel larger than one-half acre (Sec. 5-200). The number limit does not apply when chickens are kept at least 400 feet from any other inhabitant's residence",
+    "roosterRule": "Only female chickens are allowed (Sec. 5-200.B), unless the chickens are kept at least 400 feet from any other inhabitant's residence",
+    "permitRequired": "No chicken permit or fee is stated in Article VII",
+    "prerequisites": [
+      "Count the flock against Sec. 5-200: 6 per tract, or 8 if the residential parcel is larger than one-half acre.",
+      "Keep only hens, unless the birds are at least 400 feet from any other inhabitant's residence.",
+      "If the 400-foot exception does not apply, place the henhouse, chicken tractor, or pen at least 10 feet from the property line and at least 40 feet from an adjacent dwelling, church, school, or place of business, and not in the frontage."
+    ],
+    "rules": [
+      "Sec. 5-200.A sets the maximum at 6 chickens per tract of land regardless of how many dwelling units are on it, except 8 per tract on a residential parcel greater than one-half acre.",
+      "Sec. 5-202: chickens must be kept in an enclosure or fenced area. During daylight they may be outside the pen in a securely fenced yard if supervised. At night they must be in a henhouse or chicken tractor. The henhouse or tractor needs at least 2 square feet per chicken and no more than 4, and the exterior height cannot exceed 10 feet.",
+      "Henhouses, tractors, and pens must be at least 10 feet from the property line and at least 40 feet from any adjacent residential dwelling, church, school, or place of business, and cannot be placed in the frontage.",
+      "Sec. 5-200.C and Sec. 5-202.F: the number, hens-only, and enclosure rules do not apply when the chickens are kept at least 400 feet from the residence of any other inhabitant. Breeding chickens or producing fertilizer for commercial purposes is unlawful (Sec. 5-201). Chickens may not run at large (Sec. 5-203)."
+    ],
+    "links": [
+      {
+        "label": "Lee's Summit Code Sec. 5-200, Article VII Chickens",
+        "detail": "Current number, hens-only rule, 400-foot exception, and enclosure standards. Includes Ord. No. 10334, adopted March 3, 2026.",
+        "href": "https://library.municode.com/mo/lee's_summit/codes/code_of_ordinances?nodeId=COOR_CH5AN_ARTVIICH_S5-200NUTYCHAL"
+      },
+      {
+        "label": "Ordinance amending Sec. 5-200 (Bill No. 26-033)",
+        "detail": "Enacted text that raised the limit to 8 hens on residential parcels larger than one-half acre. Passed March 3, 2026.",
+        "href": "https://lsmo.legistar.com/View.ashx?M=F&ID=15063977&GUID=9EBF5945-F04B-4D05-8C0F-91F4139DE336"
+      }
+    ],
+    "sourceLastChecked": "2026-12-03",
+    "page": "laws/lees-summit-mo.html",
+    "verified": "2026-12-03"
+  },
+  {
+    "id": "kirkwood-mo",
+    "city": "Kirkwood",
+    "state": "MO",
+    "stateName": "Missouri",
+    "zipCodes": [
+      "63122"
+    ],
+    "zipPrefixes": [
+      "63122"
+    ],
+    "aliases": [
+      "kirkwood",
+      "city of kirkwood",
+      "kirkwood mo"
+    ],
+    "summary": "Kirkwood requires owners of poultry to keep the birds confined on their own premises (Sec. 4-6). The animals chapter opened does not set a hen limit, a rooster rule, or a chicken permit. ZIP 63122 is also returned as Saint Louis by postal lookup, so confirm the address is inside Kirkwood.",
+    "chickenLimit": "No hen number limit is stated in Chapter 4. Poultry must be kept on the owner's premises (Sec. 4-6)",
+    "roosterRule": "No rooster rule is stated in the opened chapter",
+    "permitRequired": "No chicken permit or fee is stated in the opened chapter",
+    "prerequisites": [
+      "Keep poultry confined on your own premises (Sec. 4-6).",
+      "Confirm the address is inside Kirkwood. ZIP 63122 is also returned as Saint Louis by postal lookup."
+    ],
+    "rules": [
+      "Sec. 4-6, Poultry not to run at large: owners of poultry in the city shall keep the poultry confined upon their own premises.",
+      "The opened chapter does not set a hen count, a rooster ban, a coop setback for poultry, or a chicken permit.",
+      "The livestock-yard rules in Sec. 4-8 and Sec. 4-9 apply to horses, cattle, swine, goats, and similar animals. They do not define poultry as livestock."
+    ],
+    "links": [
+      {
+        "label": "Kirkwood Code Chapter 4, Animals and Fowl",
+        "detail": "Official chapter containing Sec. 4-6, Poultry not to run at large.",
+        "href": "https://ecode360.com/30203849"
+      }
+    ],
+    "sourceLastChecked": "2026-12-03",
+    "page": "laws/kirkwood-mo.html",
+    "verified": "2026-12-03"
+  },
+  {
+    "id": "beaverton-or",
+    "city": "Beaverton",
+    "state": "OR",
+    "stateName": "Oregon",
+    "zipCodes": [
+      "97005",
+      "97006",
+      "97007",
+      "97008",
+      "97078"
+    ],
+    "zipPrefixes": [
+      "97005",
+      "97006",
+      "97007",
+      "97008",
+      "97078"
+    ],
+    "aliases": [
+      "beaverton",
+      "city of beaverton",
+      "beaverton or"
+    ],
+    "summary": "Beaverton allows up to 4 hens, and no roosters, on a lot of at least 5,000 square feet occupied by a detached single-family home or duplex (BC 5.09). Enclosures cannot sit between the house and the front lot line, and must be at least 20 feet from a neighboring dwelling. The chapter does not create a chicken permit or fee.",
+    "chickenLimit": "Up to 4 hens on a lot of at least 5,000 square feet with a detached single-family home or duplex (BC 5.09.020). Chicks up to 12 weeks old may also be kept indoors",
+    "roosterRule": "No roosters may be kept in Beaverton (BC 5.09.020 and 5.09.030)",
+    "permitRequired": "No chicken permit or fee is stated in Chapter 5.09",
+    "prerequisites": [
+      "The lot must be at least 5,000 square feet and occupied by a detached single-family dwelling or duplex, and it must be the owner's principal residence. A tenant needs the property owner's written permission (BC 5.09.015).",
+      "Do not keep a rooster.",
+      "Keep the enclosure out of the area between the dwelling and the front property line, and at least 20 feet from a neighboring dwelling."
+    ],
+    "rules": [
+      "BC 5.09.020: no more than four hens on any one property. No roosters. Chicks up to 12 weeks old may be kept indoors as household pets.",
+      "BC 5.09.025: chickens must be in a secure enclosure at night. During daylight they may be outside the enclosure only under direct supervision in a fenced yard. The enclosure must be clean, dry, free of noticeable odors, in good repair, and built to keep out rodents and predators.",
+      "BC 5.09.015: chickens and enclosures cannot be located between the dwelling and the front property line. Enclosures cannot be closer than 20 feet to a neighboring dwelling.",
+      "BC 5.09.030: chickens are for personal, noncommercial use. Selling eggs, breeding, or producing fertilizer for commercial purposes is prohibited, and slaughtering a chicken on a residential property is not permitted. The chapter does not create a permit. A violation is a Class 3 civil infraction (BC 5.09.040)."
+    ],
+    "links": [
+      {
+        "label": "Beaverton Code Chapter 5.09, Urban Chickens",
+        "detail": "Number, rooster ban, lot size, setbacks, enclosure, and the statement that no commercial use or on-site slaughter is allowed.",
+        "href": "https://beaverton.municipal.codes/BC/5.09"
+      },
+      {
+        "label": "Beaverton common code violations: chickens",
+        "detail": "City summary of the 4-hen limit, the 20-foot setback, and the rooster ban, with a link to BC 5.09.",
+        "href": "https://www.beavertonoregon.gov/1029/Common-Code-Violations"
+      }
+    ],
+    "sourceLastChecked": "2026-12-03",
+    "page": "laws/beaverton-or.html",
+    "verified": "2026-12-03"
+  },
+  {
+    "id": "cedar-park-tx",
+    "city": "Cedar Park",
+    "state": "TX",
+    "stateName": "Texas",
+    "zipCodes": [
+      "78613",
+      "78630"
+    ],
+    "zipPrefixes": [
+      "78613",
+      "78630"
+    ],
+    "aliases": [
+      "cedar park",
+      "city of cedar park",
+      "cedar park tx"
+    ],
+    "summary": "Cedar Park prohibits fowl except on lots of at least one acre in the Development Reserve (DR), Estate Residential (ES), and Suburban Residential (SR) districts (Sec. 2.05.001). In the ES and SR districts the limit is 15 fowl per lot, including no more than one rooster, and coops must be at least 25 feet from property lines (Sec. 2.05.003). The opened sections do not create a chicken permit or state a separate number for the DR district.",
+    "chickenLimit": "Not allowed, except on lots of at least 1 acre in the DR, ES, and SR districts. In ES and SR, no more than 15 fowl per lot (Sec. 2.05.001 and 2.05.003). The opened number paragraph does not state a separate DR limit",
+    "roosterRule": "In the ES and SR districts, no more than one rooster may be included in the 15-fowl limit (Sec. 2.05.003(1))",
+    "permitRequired": "No chicken permit or fee is stated in the opened sections",
+    "prerequisites": [
+      "Confirm the lot is at least one acre and is zoned DR, ES, or SR. Fowl are otherwise prohibited in the city (Sec. 2.05.001).",
+      "In ES and SR, keep the flock at or below 15 fowl, including no more than one rooster.",
+      "Place every cage, pen, coop, or enclosure at least 25 feet from any property line."
+    ],
+    "rules": [
+      "Sec. 2.05.001(b) prohibits livestock or fowl in the city. Subsection (c) excepts lots or tracts of one acre or more in the DR, ES, and SR zoning districts. Where that exception applies, the birds must be kept for the residents of the property and not for commercial sale or production.",
+      "Sec. 2.05.003(1): in the ES and SR districts, fowl are limited to no more than 15 total per lot or parcel, including no more than one rooster. The opened paragraph does not state a separate number for the DR district.",
+      "Sec. 2.05.003(2) and (3): fowl must be confined in a fully enclosed and ventilated or open-air cage, pen, coop, or enclosure with at least 3 square feet of covered floor space per animal. Those enclosures must be at least 25 feet from any property line.",
+      "Fowl may not run at large (Sec. 2.05.004). The opened sections do not create a chicken permit."
+    ],
+    "links": [
+      {
+        "label": "Cedar Park Code Article 2.05, Keeping of domestic pets, livestock, and fowl",
+        "detail": "Sec. 2.05.001 through 2.05.004: where fowl are prohibited, the ES and SR limit, the one-rooster cap, and the 25-foot setback.",
+        "href": "https://ecode360.com/38594058"
+      }
+    ],
+    "sourceLastChecked": "2026-12-03",
+    "page": "laws/cedar-park-tx.html",
+    "verified": "2026-12-03"
+  },
+  {
+    "id": "west-linn-or",
+    "city": "West Linn",
+    "state": "OR",
+    "stateName": "Oregon",
+    "zipCodes": [
+      "97068"
+    ],
+    "zipPrefixes": [
+      "97068"
+    ],
+    "aliases": [
+      "west linn",
+      "city of west linn",
+      "west linn or"
+    ],
+    "summary": "West Linn allows up to 5 domestic chickens at a single-family residence and prohibits roosters (Sec. 5.416). The enclosure must be covered and predator-resistant, provide at least 2 square feet per chicken, and sit at least 20 feet from neighboring residences. The section does not create a chicken permit or fee.",
+    "chickenLimit": "Up to 5 domestic chickens per single-family residence (Sec. 5.416)",
+    "roosterRule": "No roosters shall be allowed (Sec. 5.416(2)(b))",
+    "permitRequired": "No chicken permit or fee is stated in Sec. 5.416",
+    "prerequisites": [
+      "The allowance is for a single-family residence.",
+      "Do not keep a rooster.",
+      "Provide a covered, predator-resistant, well-ventilated enclosure with at least 2 square feet per chicken, located at least 20 feet from all neighboring residences."
+    ],
+    "rules": [
+      "Sec. 5.416(2)(a) and (b): no more than five domestic chickens for each single-family residence, and no roosters.",
+      "Chickens must be kept in a secure enclosure at night. The enclosure must be covered, predator-resistant, and well ventilated, and must provide at least 2 square feet per chicken.",
+      "Enclosures must be at least 20 feet from all neighboring residences, and must be kept clean, dry, and sanitary so they do not create offensive odors.",
+      "The section was added by Ordinance No. 1624, adopted June 2, 2014. It does not create a chicken permit or state a fee."
+    ],
+    "links": [
+      {
+        "label": "West Linn Municipal Code Sec. 5.416, Domestic Chickens",
+        "detail": "Official section: 5-chicken limit, rooster ban, enclosure, and 20-foot setback from neighboring residences.",
+        "href": "https://www.codepublishing.com/OR/WestLinn/html/WestLinn05.html#5.416"
+      }
+    ],
+    "sourceLastChecked": "2026-12-03",
+    "page": "laws/west-linn-or.html",
+    "verified": "2026-12-03"
   }
 ]
